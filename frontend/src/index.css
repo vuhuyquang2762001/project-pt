@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+:root {
+  color-scheme: dark;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --bg-app: #09090f;
+  --bg-panel: rgba(18, 22, 34, 0.75);
+  --bg-panel-strong: rgba(10, 14, 24, 0.92);
+  --border-soft: rgba(125, 211, 252, 0.16);
+  --border-strong: rgba(125, 211, 252, 0.28);
+  --text-primary: #f5f7ff;
+  --text-secondary: #99a5c1;
+  --text-muted: #68748d;
+  --accent-cyan: #22d3ee;
+  --accent-green: #34d399;
+  --accent-pink: #f472b6;
+  --shadow-glow: 0 0 0 1px rgba(34, 211, 238, 0.08), 0 18px 60px rgba(8, 11, 18, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(34, 211, 238, 0.18), transparent 28%),
+    radial-gradient(circle at right, rgba(244, 114, 182, 0.14), transparent 22%),
+    linear-gradient(180deg, #09090f 0%, #05060b 100%);
+  color: var(--text-primary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.glass-card {
+  border: 1px solid var(--border-soft);
+  background: linear-gradient(180deg, rgba(17, 22, 34, 0.86), rgba(10, 14, 24, 0.9));
+  box-shadow: var(--shadow-glow);
+  backdrop-filter: blur(18px);
+}
+
+.neon-ring {
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.22), 0 0 40px rgba(34, 211, 238, 0.12);
+}
+
+.neon-button {
+  border: 1px solid rgba(34, 211, 238, 0.18);
+  background: linear-gradient(135deg, #67e8f9, #22d3ee 45%, #f472b6 100%);
+  box-shadow: 0 12px 30px rgba(34, 211, 238, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+}
+
+.neon-button:disabled {
+  box-shadow: none;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #67e8f9, #f472b6 55%, #34d399);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.scrollbar-hidden {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
