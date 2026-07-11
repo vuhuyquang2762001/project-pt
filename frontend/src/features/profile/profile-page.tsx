@@ -113,7 +113,7 @@ export function ProfilePage() {
     <div className="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
       <GlassSection>
         <div className="flex flex-col items-center text-center">
-          <div className="flex h-28 w-28 items-center justify-center rounded-full border border-cyan-300/20 bg-cyan-300/10 text-cyan-200">
+          <div className="flex h-28 w-28 items-center justify-center rounded-full border border-pink-200 bg-pink-50 text-[var(--accent-cyan)]">
             <UserRound className="h-10 w-10" />
           </div>
           <h2 className="mt-5 text-3xl font-bold">{profile?.name ?? user?.name ?? 'Người dùng Formos'}</h2>
@@ -129,7 +129,7 @@ export function ProfilePage() {
                 Tự tập
               </span>
             ) : (
-              <span className="inline-flex rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-cyan-200">
+              <span className="inline-flex rounded-full border border-pink-200 bg-pink-100 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-pink-700">
                 Có PT
               </span>
             )}
@@ -237,10 +237,10 @@ function buildBioSignal(profile: UserProfile | undefined) {
 function StatCard({ icon: Icon, label, value }: { icon: typeof Trophy; label: string; value: string }) {
   return (
     <div className="rounded-[22px] border border-white/6 bg-[var(--surface-2)] p-4 text-center">
-      <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-300/10 text-cyan-200">
+      <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl border border-pink-200 bg-pink-50 text-[var(--accent-cyan)]">
         <Icon className="h-5 w-5" />
       </div>
-      <p className="mt-3 text-2xl font-black text-cyan-300">{value}</p>
+      <p className="mt-3 text-2xl font-black text-[var(--accent-cyan)]">{value}</p>
       <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--text-muted)]">{label}</p>
     </div>
   )

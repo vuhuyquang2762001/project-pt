@@ -21,13 +21,13 @@ export function PTClientReportPage() {
   })
 
   const report = reportQuery.data
-  const reportTitle = report?.clientName ? `Bao cao tuan cua ${report.clientName}` : `${viewData.ptReport.reportTitle} #${id}`
+  const reportTitle = report?.clientName ? `Báo cáo tuần của ${report.clientName}` : `${viewData.ptReport.reportTitle} #${id}`
   const reportMetrics = report
     ? [
-        { label: 'Bien dong diem', value: report.score.change, note: report.period, accent: 'cyan' as const },
-        { label: 'Hoan thanh', value: String(report.summary.workoutsCompleted), note: 'Buoi da tap', accent: 'pink' as const },
-        { label: 'Giac ngu', value: `${report.summary.avgSleep}h`, note: 'Trung binh 7 ngay', accent: 'green' as const },
-        { label: 'Nuoc', value: report.summary.avgWater > 0 ? `${report.summary.avgWater}L` : viewData.ptReport.metrics[3].value, note: 'Trung binh 7 ngay', accent: 'cyan' as const },
+        { label: 'Biến động điểm', value: report.score.change, note: report.period, accent: 'cyan' as const },
+        { label: 'Hoàn thành', value: String(report.summary.workoutsCompleted), note: 'Buổi đã tập', accent: 'pink' as const },
+        { label: 'Giấc ngủ', value: `${report.summary.avgSleep}h`, note: 'Trung bình 7 ngày', accent: 'green' as const },
+        { label: 'Nước', value: report.summary.avgWater > 0 ? `${report.summary.avgWater}L` : viewData.ptReport.metrics[3].value, note: 'Trung bình 7 ngày', accent: 'cyan' as const },
       ]
     : viewData.ptReport.metrics
 
@@ -36,8 +36,8 @@ export function PTClientReportPage() {
   return (
     <div className="space-y-6">
       <GlassSection>
-        <Eyebrow>Bao cao tuan</Eyebrow>
-        {reportQuery.isLoading ? <div className="mt-4"><StateCard>Dang tai bao cao hoc vien...</StateCard></div> : null}
+        <Eyebrow>Báo cáo tuần</Eyebrow>
+        {reportQuery.isLoading ? <div className="mt-4"><StateCard>Đang tải báo cáo học viên...</StateCard></div> : null}
         {reportQuery.isError ? <div className="mt-4"><ErrorState>{getApiErrorMessage(reportQuery.error)}</ErrorState></div> : null}
         <h2 className="mt-4 text-4xl font-extrabold tracking-tight">{reportTitle}</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-4">
@@ -49,7 +49,7 @@ export function PTClientReportPage() {
       </GlassSection>
 
       <GlassSection>
-        <Eyebrow className="text-[var(--accent-pink)]">Nhan dinh</Eyebrow>
+        <Eyebrow className="text-[var(--accent-pink)]">Nhận định</Eyebrow>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           {insights.map((item) => (
             <div key={item} className="rounded-[24px] border border-white/8 bg-white/4 p-5 text-sm leading-7 text-[var(--text-secondary)]">{item}</div>

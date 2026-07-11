@@ -21,29 +21,29 @@ export function PTClientDetailPage() {
   })
 
   const detail = detailQuery.data
-  const title = detail?.client.name ? `Telemetry cua ${detail.client.name}` : `${viewData.ptDetail.telemetryTitle} #${id}`
+  const title = detail?.client.name ? `Telemetry của ${detail.client.name}` : `${viewData.ptDetail.telemetryTitle} #${id}`
   const metrics = detail
     ? [
-        { label: 'Ky luat', value: String(detail.stats.disciplineScore), note: 'Diem moi nhat', accent: 'cyan' as const },
-        { label: 'Buoi tap', value: String(detail.stats.workoutsThisWeek), note: 'Hoan thanh tuan nay', accent: 'pink' as const },
-        { label: 'Calo TB', value: `${detail.stats.avgCalories.toLocaleString('en-US')}`, note: 'Trung binh 5 bua gan nhat', accent: 'green' as const },
+        { label: 'Kỷ luật', value: String(detail.stats.disciplineScore), note: 'Điểm mới nhất', accent: 'cyan' as const },
+        { label: 'Buổi tập', value: String(detail.stats.workoutsThisWeek), note: 'Hoàn thành tuần này', accent: 'pink' as const },
+        { label: 'Calo TB', value: `${detail.stats.avgCalories.toLocaleString('en-US')}`, note: 'Trung bình 5 bữa gần nhất', accent: 'green' as const },
       ]
     : viewData.ptDetail.metrics
 
   const coachView = detail
     ? [
-        { label: 'Email hoc vien', value: detail.client.email },
-        { label: 'Muc tieu hien tai', value: detail.client.goal ?? viewData.student.goal },
-        { label: 'Trinh do / khung gio', value: `${detail.client.level ?? viewData.student.level} / ${detail.client.schedule ?? viewData.student.schedule}` },
-        { label: 'The trang & chuoi', value: `${detail.client.weight ? `${detail.client.weight}kg` : viewData.student.currentWeight} • ${detail.stats.streak} ngay lien tuc` },
+        { label: 'Email học viên', value: detail.client.email },
+        { label: 'Mục tiêu hiện tại', value: detail.client.goal ?? viewData.student.goal },
+        { label: 'Trình độ / khung giờ', value: `${detail.client.level ?? viewData.student.level} / ${detail.client.schedule ?? viewData.student.schedule}` },
+        { label: 'Thể trạng & chuỗi', value: `${detail.client.weight ? `${detail.client.weight}kg` : viewData.student.currentWeight} • ${detail.stats.streak} ngày liên tục` },
       ]
     : viewData.ptDetail.coachView
 
   return (
     <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
       <GlassSection>
-        <Eyebrow>Chi tiet hoc vien PT</Eyebrow>
-        {detailQuery.isLoading ? <div className="mt-4"><StateCard>Dang tai chi tiet hoc vien...</StateCard></div> : null}
+        <Eyebrow>Chi tiết học viên PT</Eyebrow>
+        {detailQuery.isLoading ? <div className="mt-4"><StateCard>Đang tải chi tiết học viên...</StateCard></div> : null}
         {detailQuery.isError ? <div className="mt-4"><ErrorState>{getApiErrorMessage(detailQuery.error)}</ErrorState></div> : null}
         <h2 className="mt-4 text-4xl font-extrabold tracking-tight">{title}</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
@@ -54,7 +54,7 @@ export function PTClientDetailPage() {
       </GlassSection>
 
       <GlassSection>
-        <Eyebrow className="text-[var(--accent-green)]">Goc nhin huan luyen vien</Eyebrow>
+        <Eyebrow className="text-[var(--accent-green)]">Góc nhìn huấn luyện viên</Eyebrow>
         <div className="mt-5 space-y-3">
           {coachView.map((item) => (
             <InfoCard key={item.label} label={item.label} value={item.value} />

@@ -11,13 +11,13 @@ export function Eyebrow({ children, className = '' }: { children: ReactNode; cla
 
 export function MetricCard({ icon: Icon, label, value, note, accent = 'cyan' }: { icon: LucideIcon; label: string; value: string; note: string; accent?: 'cyan' | 'pink' | 'green' }) {
   const accentMap = {
-    cyan: 'bg-cyan-300/10 text-cyan-200 border-cyan-300/18',
-    pink: 'bg-fuchsia-400/10 text-fuchsia-200 border-fuchsia-300/18',
-    green: 'bg-emerald-400/10 text-emerald-200 border-emerald-300/18',
+    cyan: 'border-pink-300/30 bg-pink-100 text-pink-600',
+    pink: 'border-rose-300/30 bg-rose-100 text-rose-500',
+    green: 'border-orange-200/40 bg-orange-50 text-rose-400',
   }
 
   return (
-    <div className="rounded-[28px] border border-white/8 bg-white/4 p-5">
+    <div className="rounded-[28px] border border-pink-100/80 bg-white/75 p-5">
       <div className="flex items-center justify-between gap-4">
         <div>
           <p className="text-sm text-[var(--text-secondary)]">{label}</p>
@@ -33,10 +33,10 @@ export function MetricCard({ icon: Icon, label, value, note, accent = 'cyan' }: 
 }
 
 export function CircleGauge({ value, label, accent, icon }: { value: string; label: string; accent: 'cyan' | 'pink'; icon: ReactNode }) {
-  const ringClass = accent === 'cyan' ? 'border-cyan-300/35 text-cyan-200' : 'border-fuchsia-300/35 text-fuchsia-200'
+  const ringClass = accent === 'cyan' ? 'border-pink-300/60 text-pink-600' : 'border-rose-300/60 text-rose-500'
 
   return (
-    <div className={`flex h-40 w-40 flex-col items-center justify-center rounded-full border-4 ${ringClass} bg-white/4 text-center shadow-[0_0_30px_rgba(34,211,238,0.08)]`}>
+    <div className={`flex h-40 w-40 flex-col items-center justify-center rounded-full border-4 ${ringClass} bg-white/70 text-center shadow-[0_20px_40px_rgba(244,114,182,0.12)]`}>
       <div className="mb-3">{icon}</div>
       <p className="text-3xl font-bold">{value}</p>
       <p className="mt-2 text-xs uppercase tracking-[0.22em] text-[var(--text-muted)]">{label}</p>
@@ -46,10 +46,10 @@ export function CircleGauge({ value, label, accent, icon }: { value: string; lab
 
 export function PhotoPlaceholder({ title }: { title: string }) {
   return (
-    <div className="relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-[28px] border border-white/8 bg-gradient-to-b from-white/8 to-white/3">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(34,211,238,0.12),transparent_35%),radial-gradient(circle_at_bottom,rgba(244,114,182,0.08),transparent_35%)]" />
+    <div className="relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-[28px] border border-pink-100/80 bg-gradient-to-b from-white to-rose-50/80">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(244,114,182,0.18),transparent_35%),radial-gradient(circle_at_bottom,rgba(251,113,133,0.12),transparent_35%)]" />
       <div className="relative z-10 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-cyan-300/20 bg-cyan-300/10 text-cyan-200">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-pink-300/30 bg-pink-100 text-pink-600">
           <Upload className="h-6 w-6" />
         </div>
         <p className="mt-4 text-sm font-semibold uppercase tracking-[0.24em] text-[var(--text-secondary)]">{title}</p>
@@ -78,9 +78,9 @@ export function MealNutrientMini({ label, value, compact = false }: { label: str
 
 export function AchievementCard({ title, note }: { title: string; note: string }) {
   return (
-    <div className="rounded-[24px] border border-white/8 bg-white/4 p-4">
+    <div className="rounded-[24px] border border-pink-100/80 bg-white/70 p-4">
       <div className="flex items-start gap-3">
-        <div className="rounded-2xl border border-emerald-300/20 bg-emerald-400/10 p-2 text-emerald-200">
+        <div className="rounded-2xl border border-rose-200/50 bg-rose-50 p-2 text-rose-500">
           <BadgeCheck className="h-4 w-4" />
         </div>
         <div>
@@ -94,8 +94,8 @@ export function AchievementCard({ title, note }: { title: string; note: string }
 
 export function SettingRow({ icon, title, detail }: { icon: ReactNode; title: string; detail: string }) {
   return (
-    <div className="flex items-start gap-4 rounded-[24px] border border-white/8 bg-white/4 p-5">
-      <div className="rounded-2xl border border-cyan-300/20 bg-cyan-300/10 p-3 text-cyan-200">{icon}</div>
+    <div className="flex items-start gap-4 rounded-[24px] border border-pink-100/80 bg-white/70 p-5">
+      <div className="rounded-2xl border border-pink-300/30 bg-pink-100 p-3 text-pink-600">{icon}</div>
       <div>
         <p className="text-base font-semibold">{title}</p>
         <p className="mt-2 text-sm leading-7 text-[var(--text-secondary)]">{detail}</p>
@@ -106,7 +106,7 @@ export function SettingRow({ icon, title, detail }: { icon: ReactNode; title: st
 
 export function InfoCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-[24px] border border-white/8 bg-white/4 p-5">
+    <div className="rounded-[24px] border border-pink-100/80 bg-white/70 p-5">
       <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--text-muted)]">{label}</p>
       <p className="mt-3 text-base font-semibold text-[var(--text-primary)]">{value}</p>
     </div>
@@ -114,7 +114,7 @@ export function InfoCard({ label, value }: { label: string; value: string }) {
 }
 
 export function StateCard({ children }: { children: ReactNode }) {
-  return <div className="rounded-[24px] border border-dashed border-white/12 bg-white/4 px-5 py-6 text-sm text-[var(--text-secondary)]">{children}</div>
+  return <div className="rounded-[24px] border border-dashed border-pink-200/80 bg-white/60 px-5 py-6 text-sm text-[var(--text-secondary)]">{children}</div>
 }
 
 export function ErrorState({ children }: { children: ReactNode }) {
@@ -124,7 +124,7 @@ export function ErrorState({ children }: { children: ReactNode }) {
 export function InsightListCard({ title, meta, icon, accent = 'primary' }: { title: string; meta: string; icon: ReactNode; accent?: 'primary' | 'secondary' }) {
   return (
     <button className="flex w-full items-center gap-4 text-left transition group">
-      <div className={`flex h-10 w-10 items-center justify-center rounded-xl border ${accent === 'secondary' ? 'border-fuchsia-300/20 bg-[var(--surface-2)] group-hover:border-fuchsia-300/50' : 'border-white/5 bg-[var(--surface-2)] group-hover:border-cyan-300/50'}`}>
+      <div className={`flex h-10 w-10 items-center justify-center rounded-xl border ${accent === 'secondary' ? 'border-rose-200/80 bg-rose-50 group-hover:border-rose-300' : 'border-pink-100/80 bg-white group-hover:border-pink-300'}`}>
         {icon}
       </div>
       <div className="min-w-0 flex-1">

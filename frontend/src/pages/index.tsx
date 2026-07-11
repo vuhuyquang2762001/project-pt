@@ -255,7 +255,7 @@ export function OnboardingBodyPage() {
                   key={option.value}
                   type="button"
                   onClick={() => applySex(option.value)}
-                  className={`rounded-[24px] border px-6 py-8 text-left transition ${selectedSex === option.value ? 'border-cyan-300 bg-cyan-300/10 shadow-[0_0_24px_rgba(34,211,238,0.12)]' : 'border-white/8 bg-white/4 hover:border-cyan-300/30'}`}
+                  className={`rounded-[24px] border px-6 py-8 text-left transition ${selectedSex === option.value ? 'border-pink-300 bg-pink-50 shadow-[0_10px_24px_rgba(244,114,182,0.12)]' : 'border-pink-100 bg-white/70 hover:border-pink-200'}`}
                 >
                   <p className="text-xs font-bold uppercase tracking-[0.24em] text-[var(--text-muted)]">{option.label}</p>
                   <p className="mt-4 text-2xl font-bold text-[var(--text-primary)]">{option.label}</p>
@@ -276,7 +276,7 @@ export function OnboardingBodyPage() {
                   key={option.value}
                   type="button"
                   onClick={() => applyGoal(option.value)}
-                  className={`rounded-[24px] border px-6 py-6 text-left transition ${selectedGoal === option.value ? 'border-fuchsia-300 bg-fuchsia-300/10 shadow-[0_0_24px_rgba(232,121,249,0.12)]' : 'border-white/8 bg-white/4 hover:border-fuchsia-300/30'}`}
+                  className={`rounded-[24px] border px-6 py-6 text-left transition ${selectedGoal === option.value ? 'border-pink-300 bg-pink-50 shadow-[0_10px_24px_rgba(244,114,182,0.12)]' : 'border-pink-100 bg-white/70 hover:border-pink-200'}`}
                 >
                   <p className="text-xs font-bold uppercase tracking-[0.24em] text-[var(--text-muted)]">Nutrition Goal</p>
                   <p className="mt-3 text-2xl font-bold text-[var(--text-primary)]">{option.label}</p>
@@ -289,7 +289,7 @@ export function OnboardingBodyPage() {
           <GlassSection className="lg:col-span-5 p-6 md:p-8">
             <p className="text-sm font-bold uppercase tracking-[0.24em] text-[var(--text-muted)]">Current Weight</p>
             <div className="mt-8 flex items-center justify-center">
-              <div className="flex h-52 w-52 flex-col items-center justify-center rounded-full border-[6px] border-cyan-300/80 shadow-[0_0_30px_rgba(34,211,238,0.22)]">
+              <div className="flex h-52 w-52 flex-col items-center justify-center rounded-full border-[6px] border-pink-300 shadow-[0_14px_30px_rgba(244,114,182,0.14)]">
                 <p className="text-5xl font-extrabold tracking-tight">{weightValue.toFixed(1)}</p>
                 <p className="mt-2 text-sm font-bold uppercase tracking-[0.24em] text-[var(--text-muted)]">kg</p>
               </div>
@@ -302,7 +302,7 @@ export function OnboardingBodyPage() {
                 step={0.5}
                 value={weightValue}
                 onChange={(event) => form.setValue('weight', Number(event.target.value), { shouldValidate: true, shouldDirty: true })}
-                className="w-full accent-cyan-300"
+                className="w-full accent-pink-500"
               />
               <div className="mt-3 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[var(--text-muted)]">
                 <span>30 kg</span>
@@ -314,7 +314,7 @@ export function OnboardingBodyPage() {
           <GlassSection className="lg:col-span-7 p-6 md:p-8">
             <p className="text-sm font-bold uppercase tracking-[0.24em] text-[var(--text-muted)]">Height (cm)</p>
             <div className="mt-6 flex items-end justify-between gap-4">
-              <p className="text-6xl font-extrabold tracking-tight text-cyan-100">{Math.round(heightValue)}</p>
+                <p className="text-6xl font-extrabold tracking-tight text-[var(--accent-cyan)]">{Math.round(heightValue)}</p>
               <p className="mb-2 text-xl font-bold uppercase tracking-[0.24em] text-[var(--text-muted)]">cm</p>
             </div>
             <div className="mt-5 rounded-[22px] border border-white/8 bg-white/4 p-4">
@@ -325,7 +325,7 @@ export function OnboardingBodyPage() {
                 step={1}
                 value={heightValue}
                 onChange={(event) => form.setValue('height', Number(event.target.value), { shouldValidate: true, shouldDirty: true })}
-                className="w-full accent-cyan-300"
+                className="w-full accent-pink-500"
               />
             </div>
 
@@ -337,7 +337,7 @@ export function OnboardingBodyPage() {
                 max={120}
                 value={ageValue}
                 onChange={(event) => form.setValue('age', Number(event.target.value), { shouldValidate: true, shouldDirty: true })}
-                className="mt-3 w-full rounded-[22px] border border-white/10 bg-[var(--surface-2)] px-5 py-4 text-3xl font-bold text-[var(--text-primary)] outline-none transition focus:border-cyan-300"
+                className="mt-3 w-full rounded-[22px] border border-pink-100 bg-white/80 px-5 py-4 text-3xl font-bold text-[var(--text-primary)] outline-none transition focus:border-pink-400"
               />
             </div>
           </GlassSection>
@@ -413,8 +413,8 @@ export function TransformationPage() {
 
       <GlassSection>
         <Eyebrow className="text-[var(--accent-pink)]">Chụp ảnh tiến độ</Eyebrow>
-        <div className="mt-4 rounded-[24px] border border-white/8 bg-white/4 p-4 text-sm text-[var(--text-secondary)]">
-          Mỡ cơ thể ước tính: <strong className="text-cyan-300">{viewData.transformation.estimateBodyFat}</strong> | Giáo án hiện tại: <strong className="text-fuchsia-200">{viewData.transformation.planName}</strong>
+            <div className="mt-4 rounded-[24px] border border-pink-100 bg-white/80 p-4 text-sm text-[var(--text-secondary)]">
+          Mỡ cơ thể ước tính: <strong className="text-[var(--accent-cyan)]">{viewData.transformation.estimateBodyFat}</strong> | Giáo án hiện tại: <strong className="text-pink-600">{viewData.transformation.planName}</strong>
         </div>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
             <PhotoPlaceholder title="Ảnh chính diện" />
@@ -504,15 +504,15 @@ export function NotificationsPage() {
   return (
     <div className="space-y-6 pb-20">
       <section className="glass-card relative overflow-hidden rounded-[30px] p-6 md:p-8">
-        <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-cyan-300/8 blur-[90px]" />
+        <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-pink-200/70 blur-[90px]" />
 
         <div className="relative z-10 flex items-center justify-between">
           <div className="flex items-center gap-5">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full border border-cyan-300/20 bg-cyan-300/10 text-cyan-200">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full border border-pink-200 bg-pink-50 text-[var(--accent-cyan)]">
               <Bell className="h-7 w-7" />
             </div>
             <div>
-              <h1 className="text-2xl font-extrabold tracking-tight text-cyan-300 md:text-3xl">Thông báo</h1>
+              <h1 className="text-2xl font-extrabold tracking-tight text-[var(--accent-cyan)] md:text-3xl">Thông báo</h1>
               {unreadCount > 0 ? (
                 <p className="mt-1 text-sm text-[var(--text-secondary)]">{unreadCount} thông báo chưa đọc</p>
               ) : null}
@@ -524,7 +524,7 @@ export function NotificationsPage() {
               type="button"
               onClick={() => markAllReadMutation.mutate()}
               disabled={markAllReadMutation.isPending}
-              className="inline-flex items-center gap-2 rounded-2xl border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] text-cyan-200 transition hover:bg-cyan-300/18"
+              className="inline-flex items-center gap-2 rounded-2xl border border-pink-200 bg-pink-100 px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] text-pink-700 transition hover:bg-pink-200/70"
             >
               <Check className="h-3 w-3" />
               Đọc tất cả
@@ -564,16 +564,16 @@ export function NotificationsPage() {
           {notifications.map((item) => (
             <div
               key={item.id}
-              className={`glass-card rounded-[24px] p-5 transition ${!item.read ? 'border-l-4 border-l-cyan-300' : ''}`}
+               className={`glass-card rounded-[24px] p-5 transition ${!item.read ? 'border-l-4 border-l-pink-400' : ''}`}
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.22em] text-cyan-200">
+                    <span className="rounded-full border border-pink-200 bg-pink-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.22em] text-pink-700">
                       {item.type === 'pt_invitation' ? 'LỜI MỜI PT' : item.type}
                     </span>
                     {!item.read ? (
-                      <span className="h-2 w-2 rounded-full bg-cyan-300" />
+                      <span className="h-2 w-2 rounded-full bg-pink-500" />
                     ) : null}
                   </div>
                   <p className="mt-2 text-sm leading-6 text-[var(--text-primary)]">{item.message}</p>
@@ -587,7 +587,7 @@ export function NotificationsPage() {
                         type="button"
                         onClick={() => acceptInvitationMutation.mutate(Number(item.link))}
                         disabled={acceptInvitationMutation.isPending || denyInvitationMutation.isPending}
-                        className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-300 px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] text-slate-950 transition hover:brightness-105 disabled:opacity-60"
+                        className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-400 px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] text-slate-950 transition hover:brightness-105 disabled:opacity-60"
                       >
                         <Check className="h-3 w-3" />
                         Chấp nhận
@@ -614,7 +614,7 @@ export function NotificationsPage() {
                     type="button"
                     onClick={() => markReadMutation.mutate(item.id)}
                     disabled={markReadMutation.isPending}
-                    className="shrink-0 rounded-xl border border-white/10 bg-white/4 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--text-secondary)] transition hover:border-cyan-300/40 hover:text-cyan-200"
+                    className="shrink-0 rounded-xl border border-pink-100 bg-white/75 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--text-secondary)] transition hover:border-pink-300 hover:text-[var(--accent-cyan)]"
                   >
                     Đọc
                   </button>
@@ -668,8 +668,8 @@ export function SettingsPage() {
 
       <GlassSection>
         <Eyebrow className="text-[var(--accent-green)]">Gói đăng ký</Eyebrow>
-        <div className="mt-6 rounded-[32px] border border-cyan-300/18 bg-cyan-300/8 p-6">
-          <p className="text-sm uppercase tracking-[0.24em] text-cyan-200">FORMOS PRO</p>
+        <div className="mt-6 rounded-[32px] border border-pink-200 bg-pink-50/70 p-6">
+          <p className="text-sm uppercase tracking-[0.24em] text-[var(--accent-cyan)]">FORMOS PRO</p>
           <p className="mt-3 text-4xl font-extrabold">$24<span className="text-lg text-[var(--text-secondary)]">/tháng</span></p>
           <div className="mt-6 space-y-3 text-sm text-[var(--text-secondary)]">
             <p>Thiết lập ban đầu bằng AI</p>
@@ -716,7 +716,7 @@ export function OnboardingPhotoPage() {
       content={
         <GlassSection className="p-6 md:p-8">
           <div className="rounded-[28px] border-2 border-dashed border-white/12 bg-slate-950/30 p-8 text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-cyan-300/20 bg-cyan-300/10 text-cyan-200">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-pink-200 bg-pink-50 text-[var(--accent-cyan)]">
               <Camera className="h-8 w-8" />
             </div>
             <p className="mt-4 text-base font-semibold">Thả tệp vào đây hoặc bấm để chọn</p>
@@ -782,17 +782,42 @@ export function PlaceholderPage({ title, description }: { title: string; descrip
 
 function AuthFrame({ title, subtitle, description, children }: { title: string; subtitle?: string; description?: string; children: ReactNode }) {
   return (
-    <div className="flex min-h-screen items-center justify-center px-5 py-10">
-      <div className="glass-card w-full max-w-[460px] rounded-[32px] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.45)] md:p-8">
-        <div className="text-center">
-          <div className="mx-auto flex h-18 w-18 items-center justify-center rounded-full border border-cyan-300/20 bg-cyan-300/10 text-cyan-200 shadow-[0_0_30px_rgba(34,211,238,0.18)]">
-            <Sparkles className="h-8 w-8" />
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-6 sm:px-5 sm:py-10">
+      <div className="absolute inset-x-0 top-0 h-64 bg-[radial-gradient(circle_at_top_left,rgba(251,113,133,0.3),transparent_40%),radial-gradient(circle_at_top_right,rgba(244,114,182,0.34),transparent_45%)]" />
+      <div className="relative grid w-full max-w-6xl gap-5 lg:grid-cols-[1.05fr_0.8fr]">
+        <div className="glass-card hidden rounded-[36px] p-8 lg:flex lg:flex-col lg:justify-between xl:p-10">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.34em] text-[var(--accent-cyan)]">FORMOS AI FITNESS OS</p>
+            <h1 className="mt-6 max-w-xl text-5xl font-black leading-[1.02] tracking-tight text-[var(--text-primary)]">Biến kỷ luật <span className="text-gradient">thành kết quả</span></h1>
+            <p className="mt-5 max-w-xl text-base leading-8 text-[var(--text-secondary)]">Hệ sinh thái fitness ứng dụng AI dành cho người tập và PT, tập trung vào theo dõi tiến trình, báo cáo tuần và duy trì động lực mỗi ngày.</p>
           </div>
-          <h1 className="mt-5 text-4xl font-extrabold uppercase tracking-tight text-[var(--accent-cyan)]">{title}</h1>
-          <p className="mt-2 text-xs font-bold uppercase tracking-[0.34em] text-[var(--text-muted)]">{subtitle}</p>
-          <p className="mt-5 text-sm leading-7 text-[var(--text-secondary)]">{description}</p>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            {[
+              { title: 'AI Coaching', detail: 'Lịch tập và dinh dưỡng được cá nhân hóa theo hồ sơ cơ thể.' },
+              { title: 'Progress Tracking', detail: 'Xem tiến độ trực quan theo ngày, tuần và mục tiêu đang theo đuổi.' },
+              { title: 'Discipline Score', detail: 'Điểm kỷ luật giúp duy trì nhịp tập và giấc ngủ ổn định.' },
+              { title: 'PT Dashboard', detail: 'Huấn luyện viên quản lý học viên và báo cáo thuận tiện hơn.' },
+            ].map((item) => (
+              <div key={item.title} className="rounded-[28px] border border-pink-100/80 bg-white/75 p-5">
+                <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--accent-cyan)]">{item.title}</p>
+                <p className="mt-3 text-sm leading-7 text-[var(--text-secondary)]">{item.detail}</p>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="mt-8 space-y-5">{children}</div>
+
+        <div className="glass-card w-full rounded-[32px] p-5 shadow-[0_24px_80px_rgba(163,58,110,0.18)] sm:p-6 md:p-8">
+          <div className="text-center">
+            <div className="mx-auto flex h-18 w-18 items-center justify-center rounded-full border border-pink-300/30 bg-pink-100 text-pink-600 shadow-[0_0_30px_rgba(244,114,182,0.16)]">
+              <Sparkles className="h-8 w-8" />
+            </div>
+            <h1 className="mt-5 text-4xl font-extrabold uppercase tracking-tight text-[var(--accent-cyan)]">{title}</h1>
+            <p className="mt-2 text-xs font-bold uppercase tracking-[0.34em] text-[var(--text-muted)]">{subtitle}</p>
+            <p className="mt-5 text-sm leading-7 text-[var(--text-secondary)]">{description}</p>
+          </div>
+          <div className="mt-8 space-y-5">{children}</div>
+        </div>
       </div>
     </div>
   )
@@ -800,16 +825,16 @@ function AuthFrame({ title, subtitle, description, children }: { title: string; 
 
 function OnboardingFrame({ title, subtitle, content }: { title: string; subtitle: string; content: ReactNode }) {
   return (
-    <div className="min-h-[calc(100vh-6rem)] px-4 pb-24 pt-4 md:px-6 md:pt-6">
+    <div className="min-h-[calc(100vh-6rem)] px-3 pb-24 pt-3 md:px-6 md:pt-6">
       <div className="mx-auto w-full max-w-6xl">
-        <div className="mb-8 flex items-center justify-between">
+        <div className="mb-6 flex items-center justify-between md:mb-8">
           <div>
             <p className="text-3xl font-extrabold tracking-tight text-[var(--accent-cyan)]">FORMOS</p>
           </div>
         </div>
 
-        <div className="mb-8 text-center">
-          <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl">{title}</h1>
+        <div className="mb-6 text-center md:mb-8">
+          <h1 className="text-3xl font-extrabold tracking-tight md:text-5xl">{title}</h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[var(--text-secondary)]">{subtitle}</p>
         </div>
 
@@ -905,7 +930,7 @@ function LabelText({ children }: { children: ReactNode }) {
 }
 
 function AuthInput(props: InputHTMLAttributes<HTMLInputElement>) {
-  return <input {...props} className="w-full rounded-2xl border border-white/10 bg-[#101114] px-4 py-4 text-[var(--text-primary)] outline-none transition placeholder:text-white/25 focus:border-cyan-300 focus:shadow-[0_0_16px_rgba(34,211,238,0.18)]" />
+  return <input {...props} className="w-full rounded-2xl border border-pink-100 bg-white/80 px-4 py-4 text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-muted)] focus:border-pink-400 focus:shadow-[0_0_16px_rgba(244,114,182,0.18)]" />
 }
 
 function RoleButton({ active, onClick, icon, children }: { active: boolean; onClick: () => void; icon: ReactNode; children: ReactNode }) {
@@ -913,7 +938,7 @@ function RoleButton({ active, onClick, icon, children }: { active: boolean; onCl
     <button
       type="button"
       onClick={onClick}
-      className={`flex items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold transition ${active ? 'border-cyan-300 bg-cyan-300/10 text-cyan-200' : 'border-white/10 bg-white/3 text-[var(--text-secondary)] hover:text-white'}`}
+      className={`flex items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold transition ${active ? 'border-pink-400 bg-pink-100 text-pink-600' : 'border-pink-100 bg-white/70 text-[var(--text-secondary)] hover:bg-white hover:text-[var(--text-primary)]'}`}
     >
       {icon}
       {children}
@@ -925,7 +950,7 @@ function SelectShell({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <LabelText>{label}</LabelText>
-      <div className="mt-3 flex items-center justify-between rounded-2xl border border-white/10 bg-[#101114] px-4 py-4 text-sm text-[var(--text-primary)]">
+      <div className="mt-3 flex items-center justify-between rounded-2xl border border-pink-100 bg-white/80 px-4 py-4 text-sm text-[var(--text-primary)]">
         <span>{value}</span>
         <ChevronDown className="h-4 w-4 text-[var(--text-secondary)]" />
       </div>
@@ -935,7 +960,7 @@ function SelectShell({ label, value }: { label: string; value: string }) {
 
 function SelectTile({ icon, label, active = false }: { icon: ReactNode; label: string; active?: boolean }) {
   return (
-    <div className={`rounded-2xl border px-4 py-5 text-center transition ${active ? 'border-cyan-300 bg-cyan-300/10 text-cyan-200' : 'border-white/10 bg-white/4 text-[var(--text-secondary)]'}`}>
+    <div className={`rounded-2xl border px-4 py-5 text-center transition ${active ? 'border-pink-400 bg-pink-100 text-pink-600' : 'border-pink-100 bg-white/70 text-[var(--text-secondary)]'}`}>
       <div className="mb-3 flex justify-center">{icon}</div>
       <p className="text-sm font-semibold">{label}</p>
     </div>

@@ -159,9 +159,6 @@ type WeeklyPlanResponse = {
   days: WeeklyPlanDay[]
 }
 
-const DAY_LABELS = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']
-const TODAY_INDEX = new Date().getDay()
-
 export function WorkoutsPage() {
   const queryClient = useQueryClient()
   const { user } = useAuth()
@@ -454,7 +451,7 @@ export function WorkoutsPage() {
           </>
         ) : (
         <>
-        <section className={`glass-card rounded-[24px] border px-5 py-4 ${canManageWorkout ? 'border-fuchsia-300/18 bg-fuchsia-400/6' : 'border-cyan-300/18 bg-cyan-300/6'}`}>
+        <section className={`glass-card rounded-[24px] border px-5 py-4 ${canManageWorkout ? 'border-pink-200 bg-pink-50/70' : 'border-rose-200 bg-rose-50/70'}`}>
           <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.24em] text-[var(--text-muted)]">Chế độ truy cập</p>
@@ -462,28 +459,28 @@ export function WorkoutsPage() {
                 {canManageWorkout ? 'PT có thể thêm, sửa và xóa dữ liệu buổi tập ngay trên màn hình dùng chung này.' : 'Học viên chỉ có thể xem buổi tập được giao. Mọi điều khiển chỉnh sửa đã bị khóa.'}
               </p>
             </div>
-            <span className={`inline-flex rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] ${canManageWorkout ? 'border border-fuchsia-300/20 bg-fuchsia-400/10 text-fuchsia-200' : 'border border-cyan-300/20 bg-cyan-300/10 text-cyan-200'}`}>
+            <span className={`inline-flex rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] ${canManageWorkout ? 'border border-pink-200 bg-pink-100 text-pink-700' : 'border border-rose-200 bg-rose-100 text-rose-700'}`}>
               {canManageWorkout ? 'PT chỉnh sửa' : 'Học viên chỉ xem'}
             </span>
           </div>
         </section>
 
-        <section className="glass-card rounded-[28px] border-l-4 border-l-cyan-300 p-6 shadow-[0_0_30px_rgba(0,219,233,0.05)] md:p-8">
+        <section className="glass-card rounded-[28px] border-l-4 border-l-pink-400 p-6 shadow-[0_16px_36px_rgba(190,24,93,0.08)] md:p-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
-              <h1 className="text-4xl font-extrabold tracking-tight text-cyan-300 md:text-5xl">Buổi tập của {viewData.student.name}</h1>
+              <h1 className="text-4xl font-extrabold tracking-tight text-[var(--accent-cyan)] md:text-5xl">Buổi tập của {viewData.student.name}</h1>
               <p className="mt-2 text-sm font-semibold uppercase tracking-[0.22em] text-[var(--text-secondary)]">{viewData.workouts.phase}</p>
             </div>
 
             <div className="text-center md:text-right">
-              <div className="text-4xl font-black tracking-[0.18em] text-cyan-300 [text-shadow:0_0_10px_rgba(0,219,233,0.45)] md:text-5xl">{viewData.workouts.timer}</div>
+              <div className="text-4xl font-black tracking-[0.18em] text-[var(--accent-cyan)] md:text-5xl">{viewData.workouts.timer}</div>
               {canManageWorkout ? (
                 <div className="mt-4 flex flex-wrap justify-center gap-3 md:justify-end">
-                  <button className="inline-flex items-center gap-2 rounded-2xl border border-cyan-300/40 px-5 py-3 text-sm font-bold uppercase tracking-[0.22em] text-cyan-300 transition hover:bg-cyan-300/10">
+                  <button className="inline-flex items-center gap-2 rounded-2xl border border-pink-300/60 bg-white/70 px-5 py-3 text-sm font-bold uppercase tracking-[0.22em] text-[var(--accent-cyan)] transition hover:bg-pink-50">
                     <Pause className="h-4 w-4" />
                     Tạm dừng
                   </button>
-                  <button className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-300 to-cyan-100 px-5 py-3 text-sm font-bold uppercase tracking-[0.22em] text-slate-950 shadow-[0_0_18px_rgba(0,219,233,0.25)] transition hover:scale-[1.02]">
+                  <button className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-rose-400 to-pink-400 px-5 py-3 text-sm font-bold uppercase tracking-[0.22em] text-white shadow-[0_12px_24px_rgba(244,114,182,0.22)] transition hover:scale-[1.02]">
                     <CheckCircle2 className="h-4 w-4" />
                     Kết thúc
                   </button>
@@ -508,14 +505,14 @@ export function WorkoutsPage() {
         {hasFocusedStudent ? <div className="space-y-4">
           {activeExercise ? (
             <section className="glass-card relative overflow-hidden rounded-[28px] p-6 md:p-8">
-              <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-cyan-300 to-transparent" />
+              <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-pink-400 to-transparent" />
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.3em] text-cyan-300">Bài đang tập</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.3em] text-[var(--accent-cyan)]">Bài đang tập</p>
                   <h2 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">{activeExercise.name}</h2>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {viewData.workouts.muscleTags.map((tag, index) => (
-                      <span key={tag} className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] ${index === 0 ? 'border border-emerald-300/20 bg-emerald-400/10 text-emerald-200' : 'border border-fuchsia-300/20 bg-fuchsia-400/10 text-fuchsia-200'}`}>
+                      <span key={tag} className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] ${index === 0 ? 'border border-teal-200 bg-teal-50 text-teal-700' : 'border border-pink-200 bg-pink-100 text-pink-700'}`}>
                         {tag}
                       </span>
                     ))}
@@ -524,7 +521,7 @@ export function WorkoutsPage() {
                 <div className="flex flex-wrap items-center justify-end gap-2 self-start md:self-auto">
                   {canManageWorkout ? (
                     <>
-                      <button className="inline-flex items-center gap-2 rounded-xl border border-cyan-300/20 bg-cyan-300/10 px-3 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-200 transition hover:bg-cyan-300/16" onClick={() => handleRenameExercise(activeExercise.id)} type="button">
+                      <button className="inline-flex items-center gap-2 rounded-xl border border-pink-200 bg-pink-100 px-3 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-pink-700 transition hover:bg-pink-200/70" onClick={() => handleRenameExercise(activeExercise.id)} type="button">
                         <Pencil className="h-3.5 w-3.5" />
                       </button>
                       <button className="inline-flex items-center gap-2 rounded-xl border border-rose-300/20 bg-rose-400/10 px-3 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-rose-200 transition hover:bg-rose-400/16" onClick={() => handleDeleteExercise(activeExercise.id)} type="button">
@@ -532,10 +529,10 @@ export function WorkoutsPage() {
                       </button>
                     </>
                   ) : null}
-                  <button className="text-[var(--text-secondary)] transition hover:text-cyan-300" type="button">
+                  <button className="text-[var(--text-secondary)] transition hover:text-[var(--accent-cyan)]" type="button">
                     <Info className="h-5 w-5" />
                   </button>
-                  <button className="text-[var(--text-secondary)] transition hover:text-cyan-300" type="button">
+                  <button className="text-[var(--text-secondary)] transition hover:text-[var(--accent-cyan)]" type="button">
                     <MoreVertical className="h-5 w-5" />
                   </button>
                 </div>
@@ -555,12 +552,12 @@ export function WorkoutsPage() {
                   <tbody>
                     {activeExercise.setRows.map((row, index) => (
                       <tr key={`${activeExercise.id}-${row.set}`} className="rounded-2xl bg-white/5 transition hover:bg-white/8">
-                        <td className="rounded-l-2xl px-4 py-4 text-lg font-bold text-cyan-300">{row.set}</td>
+                        <td className="rounded-l-2xl px-4 py-4 text-lg font-bold text-[var(--accent-cyan)]">{row.set}</td>
                         <td className="px-4 py-4 text-sm text-[var(--text-secondary)]">{row.previous || '--'}</td>
                         <td className="px-4 py-4">
                           {canManageWorkout ? (
                             <input
-                              className="w-20 rounded-xl border border-white/8 bg-[var(--surface-2)] px-3 py-2 text-center text-sm text-[var(--text-primary)] outline-none transition focus:border-cyan-300"
+                              className="w-20 rounded-xl border border-pink-100 bg-white/80 px-3 py-2 text-center text-sm text-[var(--text-primary)] outline-none transition focus:border-pink-400"
                               onBlur={handlePersistCurrentDraft}
                               onChange={(event) => handleSetFieldChange(activeExercise.id, index, 'weight', event.target.value)}
                               placeholder="85"
@@ -574,7 +571,7 @@ export function WorkoutsPage() {
                         <td className="px-4 py-4">
                           {canManageWorkout ? (
                             <input
-                              className="w-20 rounded-xl border border-white/8 bg-[var(--surface-2)] px-3 py-2 text-center text-sm text-[var(--text-primary)] outline-none transition focus:border-cyan-300"
+                              className="w-20 rounded-xl border border-pink-100 bg-white/80 px-3 py-2 text-center text-sm text-[var(--text-primary)] outline-none transition focus:border-pink-400"
                               onBlur={handlePersistCurrentDraft}
                               onChange={(event) => handleSetFieldChange(activeExercise.id, index, 'reps', event.target.value)}
                               placeholder="8"
@@ -622,7 +619,7 @@ export function WorkoutsPage() {
                   <div className="flex flex-wrap items-center justify-end gap-2">
                     {canManageWorkout ? (
                       <>
-                        <button className="inline-flex items-center gap-2 rounded-xl border border-cyan-300/20 bg-cyan-300/10 px-3 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-200 transition hover:bg-cyan-300/16" onClick={() => handleRenameExercise(item.id)} type="button">
+                        <button className="inline-flex items-center gap-2 rounded-xl border border-pink-200 bg-pink-100 px-3 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-pink-700 transition hover:bg-pink-200/70" onClick={() => handleRenameExercise(item.id)} type="button">
                           <Pencil className="h-3.5 w-3.5" />
                         </button>
                         <button className="inline-flex items-center gap-2 rounded-xl border border-rose-300/20 bg-rose-400/10 px-3 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-rose-200 transition hover:bg-rose-400/16" onClick={() => handleDeleteExercise(item.id)} type="button">
@@ -630,7 +627,7 @@ export function WorkoutsPage() {
                         </button>
                       </>
                     ) : null}
-                    <button className="text-[var(--text-secondary)] transition hover:text-cyan-300" type="button">
+                    <button className="text-[var(--text-secondary)] transition hover:text-[var(--accent-cyan)]" type="button">
                       <MoreVertical className="h-5 w-5" />
                     </button>
                   </div>
@@ -639,12 +636,12 @@ export function WorkoutsPage() {
                 <div className="mt-6 space-y-3">
                   {item.setRows.map((row, setIndex) => (
                     <div key={`${item.id}-${row.set}`} className="grid grid-cols-[56px_1fr_88px_88px_88px] items-center gap-3 rounded-[20px] border border-white/8 bg-[var(--surface-2)] px-4 py-3">
-                      <div className="text-lg font-bold text-cyan-300">{row.set}</div>
+                      <div className="text-lg font-bold text-[var(--accent-cyan)]">{row.set}</div>
                       <div className="text-sm text-[var(--text-secondary)]">{row.previous || '--'}</div>
                       <div>
                         {canManageWorkout ? (
                           <input
-                            className="w-full rounded-xl border border-white/8 bg-white/0 px-3 py-2 text-center text-sm text-[var(--text-primary)] outline-none transition focus:border-cyan-300"
+                            className="w-full rounded-xl border border-pink-100 bg-white/80 px-3 py-2 text-center text-sm text-[var(--text-primary)] outline-none transition focus:border-pink-400"
                             onBlur={handlePersistCurrentDraft}
                             onChange={(event) => handleSetFieldChange(item.id, setIndex, 'weight', event.target.value)}
                             placeholder="79.5"
@@ -658,7 +655,7 @@ export function WorkoutsPage() {
                       <div>
                         {canManageWorkout ? (
                           <input
-                            className="w-full rounded-xl border border-white/8 bg-white/0 px-3 py-2 text-center text-sm text-[var(--text-primary)] outline-none transition focus:border-cyan-300"
+                            className="w-full rounded-xl border border-pink-100 bg-white/80 px-3 py-2 text-center text-sm text-[var(--text-primary)] outline-none transition focus:border-pink-400"
                             onBlur={handlePersistCurrentDraft}
                             onChange={(event) => handleSetFieldChange(item.id, setIndex, 'reps', event.target.value)}
                             placeholder="8"
@@ -687,8 +684,8 @@ export function WorkoutsPage() {
                     </div>
                   ))}
                   {canManageWorkout ? (
-                    <div className="flex items-center justify-center rounded-[20px] border border-dashed border-cyan-300/20 bg-[var(--surface-2)] px-5 py-5 text-center">
-                      <button className="inline-flex items-center gap-2 text-sm font-bold text-cyan-300 transition hover:text-cyan-200 disabled:cursor-not-allowed disabled:opacity-60" disabled={createSetMutation.isPending} onClick={() => handleCreateSet(item.id)} type="button">
+                    <div className="flex items-center justify-center rounded-[20px] border border-dashed border-pink-200 bg-white/60 px-5 py-5 text-center">
+                      <button className="inline-flex items-center gap-2 text-sm font-bold text-[var(--accent-cyan)] transition hover:text-pink-500 disabled:cursor-not-allowed disabled:opacity-60" disabled={createSetMutation.isPending} onClick={() => handleCreateSet(item.id)} type="button">
                         <Plus className="h-4 w-4" />
                         Thêm set
                       </button>
@@ -887,22 +884,22 @@ function WeeklyPlanView({
 
   return (
     <>
-      <section className="glass-card rounded-[28px] border-l-4 border-l-cyan-300 p-6 shadow-[0_0_30px_rgba(0,219,233,0.05)] md:p-8">
+      <section className="glass-card rounded-[28px] border-l-4 border-l-pink-400 p-6 shadow-[0_16px_36px_rgba(190,24,93,0.08)] md:p-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <h1 className="text-4xl font-extrabold tracking-tight text-cyan-300 md:text-5xl">Giáo án cá nhân</h1>
+            <h1 className="text-4xl font-extrabold tracking-tight text-[var(--accent-cyan)] md:text-5xl">Giáo án cá nhân</h1>
             <p className="mt-2 text-sm font-semibold uppercase tracking-[0.22em] text-[var(--text-secondary)]">Kế hoạch tập luyện 7 ngày</p>
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-[var(--text-secondary)]">
-              <Weight className="h-4 w-4 text-cyan-300" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-pink-100 bg-white/75 px-4 py-2 text-sm text-[var(--text-secondary)]">
+              <Weight className="h-4 w-4 text-[var(--accent-cyan)]" />
               {plan.weight}kg
             </div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-[var(--text-secondary)]">
-              <Ruler className="h-4 w-4 text-cyan-300" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-pink-100 bg-white/75 px-4 py-2 text-sm text-[var(--text-secondary)]">
+              <Ruler className="h-4 w-4 text-[var(--accent-cyan)]" />
               {plan.height}cm
             </div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-cyan-200">
+            <div className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-pink-100 px-4 py-2 text-sm text-[var(--accent-cyan)]">
               <Dumbbell className="h-4 w-4" />
               {plan.biologicalSex === 'male' ? 'Nam' : 'Nữ'}
             </div>
@@ -918,22 +915,22 @@ function WeeklyPlanView({
               day.isRestDay
                 ? 'border-white/5'
                 : day.isToday
-                  ? 'border-cyan-300/40 shadow-[0_0_20px_rgba(0,219,233,0.08)]'
-                  : 'border-white/8 hover:border-cyan-300/20'
-            }`}
+                  ? 'border-pink-300 shadow-[0_12px_24px_rgba(190,24,93,0.08)]'
+                  : 'border-pink-100/80 hover:border-pink-200'
+             }`}
           >
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[var(--text-muted)]">{day.dayName}</p>
-                <h3 className={`mt-1 text-lg font-bold ${day.isToday ? 'text-cyan-300' : 'text-[var(--text-primary)]'}`}>
+                <h3 className={`mt-1 text-lg font-bold ${day.isToday ? 'text-[var(--accent-cyan)]' : 'text-[var(--text-primary)]'}`}>
                   {day.title}
-                  {day.isToday ? <span className="ml-2 text-[10px] uppercase tracking-[0.2em] text-fuchsia-200">Hôm nay</span> : null}
+                  {day.isToday ? <span className="ml-2 text-[10px] uppercase tracking-[0.2em] text-pink-600">Hôm nay</span> : null}
                 </h3>
               </div>
               {day.isRestDay ? (
                 <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--text-muted)]">Nghỉ</span>
               ) : (
-                <span className="rounded-full border border-emerald-300/20 bg-emerald-400/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-200">{day.exercises.length} bài</span>
+                <span className="rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-teal-700">{day.exercises.length} bài</span>
               )}
             </div>
 
@@ -973,13 +970,13 @@ function WeeklyPlanView({
                             href={youtubeUrl(ex.name)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`text-sm font-semibold truncate block transition hover:text-cyan-300 ${
+                            className={`text-sm font-semibold truncate block transition hover:text-pink-600 ${
                               done ? 'text-[var(--text-muted)] line-through' : 'text-[var(--text-primary)]'
                             }`}
                           >
                             {ex.name}
                           </a>
-                          <p className={`mt-0.5 text-[10px] font-bold uppercase tracking-[0.2em] ${done ? 'text-emerald-300/60' : 'text-cyan-300'}`}>
+                          <p className={`mt-0.5 text-[10px] font-bold uppercase tracking-[0.2em] ${done ? 'text-emerald-300/60' : 'text-[var(--accent-cyan)]'}`}>
                             {ex.muscle} {done ? '✓' : ''}
                           </p>
                         </div>
@@ -995,7 +992,7 @@ function WeeklyPlanView({
                         </div>
                         <div className="flex items-center gap-1.5">
                           <span className="text-[var(--text-muted)]">Tạ:</span>
-                          <span className={`font-bold ${done ? 'text-emerald-300/60' : 'text-cyan-200'}`}>{ex.weight ? `${ex.weight}kg` : '--'}</span>
+                          <span className={`font-bold ${done ? 'text-emerald-300/60' : 'text-pink-700'}`}>{ex.weight ? `${ex.weight}kg` : '--'}</span>
                         </div>
                       </div>
                     </div>
@@ -1022,10 +1019,10 @@ function ExerciseTemplateSection({
   handleAddTemplate: (template: ExerciseTemplate) => void
 }) {
   return (
-    <section className="glass-card rounded-[24px] border border-dashed border-cyan-300/25 bg-cyan-300/5 p-5">
+    <section className="glass-card rounded-[24px] border border-dashed border-pink-200 bg-pink-50/60 p-5">
       <div className="space-y-5">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-cyan-300">Template exercise</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[var(--accent-cyan)]">Template exercise</p>
           <h3 className="mt-2 text-xl font-semibold text-[var(--text-primary)]">Chọn mẫu bài tập có sẵn</h3>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">Bấm vào một template để thêm nhanh, sau đó chỉ cần chỉnh mức tạ và số reps cho học viên.</p>
         </div>
@@ -1033,32 +1030,32 @@ function ExerciseTemplateSection({
           {EXERCISE_TEMPLATES.map((template) => (
             <button
               key={template.name}
-              className="rounded-[22px] border border-white/10 bg-[var(--surface-2)] p-4 text-left transition hover:border-cyan-300/40 hover:bg-white/8"
+              className="rounded-[22px] border border-pink-100 bg-white/75 p-4 text-left transition hover:border-pink-300 hover:bg-white"
               onClick={() => handleAddTemplate(template)}
               type="button"
             >
               <p className="text-sm font-semibold text-[var(--text-primary)]">{template.name}</p>
-              <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.22em] text-cyan-300">{template.focus}</p>
+              <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--accent-cyan)]">{template.focus}</p>
               <p className="mt-3 text-sm text-[var(--text-secondary)]">{template.setRows.length} hiệp • {template.setRows[0]?.reps ?? 0} reps mẫu</p>
             </button>
           ))}
         </div>
         <div className="flex flex-col gap-4 border-t border-white/8 pt-5 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-cyan-300">Thêm exercise</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[var(--accent-cyan)]">Thêm exercise</p>
             <h3 className="mt-2 text-xl font-semibold text-[var(--text-primary)]">Thêm bài tập khác vào session</h3>
             <p className="mt-1 text-sm text-[var(--text-secondary)]">Nhập tên bài tập nếu không nằm trong các template có sẵn.</p>
           </div>
           <div className="flex w-full flex-col gap-3 md:w-auto md:min-w-[360px] md:flex-row">
             <input
-              className="flex-1 rounded-2xl border border-white/10 bg-[var(--surface-2)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition focus:border-cyan-300"
+              className="flex-1 rounded-2xl border border-pink-100 bg-white/80 px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition focus:border-pink-400"
               value={newExerciseName}
               onChange={(event) => setNewExerciseName(event.target.value)}
               placeholder="Ví dụ: Lat Pulldown, Shoulder Press..."
               type="text"
             />
             <button
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-300 to-fuchsia-300 px-5 py-3 text-sm font-bold uppercase tracking-[0.18em] text-slate-950 transition hover:brightness-105"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-rose-400 to-pink-400 px-5 py-3 text-sm font-bold uppercase tracking-[0.18em] text-white transition hover:brightness-105"
               onClick={handleAddExercise}
               type="button"
             >

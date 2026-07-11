@@ -150,7 +150,7 @@ function buildStudentViewData(seed: StudentSeed) {
       ],
       insightCards: [
         { label: 'Calories ước tính', value: String(estCaloriesBurn), suffix: 'kcal', accent: 'text-fuchsia-200' },
-        { label: 'Cường độ', value: String(Math.min(96, seed.disciplineScore + 3)), suffix: '%', accent: 'text-cyan-300' },
+        { label: 'Cường độ', value: String(Math.min(96, seed.disciplineScore + 3)), suffix: '%', accent: 'text-[var(--accent-cyan)]' },
         { label: 'Khối lượng', value: trainingLoad.toLocaleString('en-US'), suffix: 'kg', accent: 'text-[var(--text-primary)]' },
         { label: 'Nghỉ trung bình', value: String(55 + (seed.id % 4) * 6), suffix: 'giây', accent: 'text-[var(--text-primary)]' },
       ],

@@ -7,28 +7,23 @@ import { getApiErrorMessage } from '@/lib/api-error'
 
 const DAY_LABELS = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']
 
+type AnalysisWorkout = {
+  name: string
+  date: string
+  duration: number
+  calories: number | null
+  volume: number
+  intensity: number
+  avgRest: number | null
+  exerciseCount: number
+  dayName?: string
+  source?: 'actual' | 'template'
+}
+
 type WorkoutAnalysis = {
-  currentWorkout: {
-    name: string
-    date: string
-    duration: number
-    calories: number | null
-    volume: number
-    intensity: number
-    avgRest: number | null
-    exerciseCount: number
-  } | null
+  currentWorkout: AnalysisWorkout | null
   weeklyCalendar: { date: string; workout: boolean }[]
-  recentWorkouts: Array<{
-    name: string
-    date: string
-    duration: number
-    calories: number | null
-    volume: number
-    intensity: number
-    avgRest: number | null
-    exerciseCount: number
-  }>
+  recentWorkouts: AnalysisWorkout[]
 }
 
 type WeeklyPlanExercise = {
@@ -101,6 +96,13 @@ type DerivedAnalysis = {
   currentWorkout: WorkoutSummary | null
   weeklyCalendar: { date: string; workout: boolean }[]
   recentWorkouts: WorkoutSummary[]
+  byDate?: Record<string, WorkoutSummary>
+}
+
+type AnalysisView = {
+  currentWorkout: AnalysisWorkout | null
+  weeklyCalendar: { date: string; workout: boolean }[]
+  recentWorkouts: AnalysisWorkout[]
   byDate?: Record<string, WorkoutSummary>
 }
 
@@ -208,11 +210,11 @@ export function WorkoutAnalysis() {
     }
   }, [weeklyUserSessionsQuery.data])
 
-  const analysis: DerivedAnalysis | WorkoutAnalysis | null = hasNoPT
+  const analysis: AnalysisView | null = hasNoPT
     ? templateAnalysis
     : hasPTUser
       ? userSessionAnalysis
-      : analysisQuery.data
+      : analysisQuery.data ?? null
 
   const isLoading = hasNoPT
     ? weeklyPlanQuery.isLoading
@@ -266,10 +268,10 @@ export function WorkoutAnalysis() {
 
   return (
     <div className="space-y-6">
-      <section className="glass-card rounded-[28px] border border-white/8 p-6">
+      <section className="glass-card rounded-[28px] border border-pink-100/80 p-6">
         <div className="flex items-center justify-between">
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-cyan-200">Chỉ số buổi tập</p>
-          <div className="rounded-full border border-cyan-300/20 bg-cyan-300/10 p-2 text-cyan-200">
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-[var(--accent-cyan)]">Chỉ số buổi tập</p>
+          <div className="rounded-full border border-pink-200 bg-pink-50 p-2 text-[var(--accent-cyan)]">
             <Activity className="h-4 w-4" />
           </div>
         </div>
@@ -296,7 +298,7 @@ export function WorkoutAnalysis() {
               <div className="flex items-end justify-between gap-4">
                 <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[var(--text-muted)]">Nhịp tim trực tiếp</p>
                 <div className="flex items-end gap-1 text-right">
-                  <span className="text-5xl font-black tracking-tight text-cyan-300">{liveHeartRate}</span>
+                  <span className="text-5xl font-black tracking-tight text-[var(--accent-cyan)]">{liveHeartRate}</span>
                   <span className="mb-1 text-sm text-[var(--text-muted)]">BPM</span>
                 </div>
               </div>
@@ -305,7 +307,7 @@ export function WorkoutAnalysis() {
                 {liveBars.map((height, index) => (
                   <div
                     key={`${height}-${index}`}
-                    className={`flex-1 rounded-t-[4px] ${index >= 4 && index <= 6 ? 'bg-cyan-300/28' : 'bg-cyan-300/18'}`}
+                    className={`flex-1 rounded-t-[4px] ${index >= 4 && index <= 6 ? 'bg-rose-300/55' : 'bg-rose-200/75'}`}
                     style={{ height: `${height}px` }}
                   />
                 ))}
@@ -315,8 +317,8 @@ export function WorkoutAnalysis() {
         )}
       </section>
 
-      <section className="glass-card rounded-[28px] border border-white/8 p-6">
-        <p className="text-xs font-bold uppercase tracking-[0.3em] text-cyan-200">Lịch sử tập luyện</p>
+      <section className="glass-card rounded-[28px] border border-pink-100/80 p-6">
+        <p className="text-xs font-bold uppercase tracking-[0.3em] text-[var(--accent-cyan)]">Lịch sử tập luyện</p>
 
         {isLoading ? (
           <p className="mt-4 text-xs text-[var(--text-muted)]">Đang tải...</p>
@@ -342,12 +344,12 @@ export function WorkoutAnalysis() {
                     onClick={() => handleDayClick(day.date, day.workout)}
                     className={`flex h-8 flex-1 items-center justify-center rounded-[8px] border text-[10px] font-bold transition ${
                       isSelected
-                        ? 'border-cyan-300/40 bg-cyan-300 text-slate-950'
+                        ? 'border-pink-300 bg-pink-200 text-[var(--accent-cyan)]'
                         : day.workout
-                          ? 'border-emerald-300/18 bg-emerald-400/10 text-emerald-200 hover:bg-emerald-400/16'
+                          ? 'border-teal-200 bg-teal-50 text-teal-700 hover:bg-teal-100'
                           : (hasNoPT || hasPTUser)
-                            ? 'border-white/8 bg-white/[0.04] text-[var(--text-secondary)] hover:bg-white/[0.06]'
-                            : 'border-white/6 bg-white/[0.03] text-[var(--text-muted)]'
+                            ? 'border-pink-100 bg-white/70 text-[var(--text-secondary)] hover:bg-white'
+                            : 'border-pink-100/70 bg-white/55 text-[var(--text-muted)]'
                     }`}
                     type="button"
                   >
@@ -361,10 +363,10 @@ export function WorkoutAnalysis() {
               {visibleHistoryItems.map((workout, index) => (
                 <a
                   key={`${workout.date}-${workout.name}`}
-                  className="flex items-center gap-3 rounded-[18px] border border-white/6 bg-white/[0.03] px-3 py-3 transition hover:border-cyan-300/20 hover:bg-white/[0.05]"
+                  className="flex items-center gap-3 rounded-[18px] border border-pink-100/80 bg-white/70 px-3 py-3 transition hover:border-pink-200 hover:bg-white"
                   href="/workouts"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-[14px] border border-white/8 bg-[var(--surface-2)] text-cyan-200">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-[14px] border border-pink-100 bg-rose-50 text-[var(--accent-cyan)]">
                     {index === 0 ? <Activity className="h-4 w-4" /> : index === 1 ? <Zap className="h-4 w-4" /> : <Flame className="h-4 w-4" />}
                   </div>
                   <div className="min-w-0 flex-1">
@@ -386,7 +388,7 @@ export function WorkoutAnalysis() {
             </div>
 
             <div className="mt-7 text-center">
-              <a className="text-lg font-black uppercase tracking-[0.24em] text-cyan-300 transition hover:text-cyan-200" href="/workouts">
+              <a className="text-lg font-black uppercase tracking-[0.24em] text-[var(--accent-cyan)] transition hover:text-pink-500" href="/workouts">
                 Xem toàn bộ phân tích
               </a>
             </div>
@@ -554,13 +556,13 @@ function StatTile({
   tone: 'pink' | 'cyan' | 'white'
 }) {
   const valueClassName = tone === 'pink'
-    ? 'text-pink-200'
+    ? 'text-rose-500'
     : tone === 'cyan'
-      ? 'text-cyan-300'
+      ? 'text-[var(--accent-cyan)]'
       : 'text-[var(--text-primary)]'
 
   return (
-    <div className="rounded-[24px] border border-white/6 bg-[var(--surface-2)] px-5 py-4">
+    <div className="rounded-[24px] border border-pink-100/80 bg-white/72 px-5 py-4">
       <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--text-muted)]">{label}</p>
       <div className="mt-3 flex items-end gap-1.5">
         <span className={`text-5xl font-black tracking-tight ${valueClassName}`}>{value}</span>

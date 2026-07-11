@@ -128,7 +128,7 @@ export function PTClientsPage() {
   return (
     <div className="space-y-6 pb-20">
       <section className="glass-card relative overflow-hidden rounded-[30px] p-6 md:p-8">
-        <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-cyan-300/8 blur-[90px]" />
+        <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-pink-200/70 blur-[90px]" />
 
         {clientsQuery.isLoading ? <StateCard>Đang tải danh sách học viên PT...</StateCard> : null}
         {clientsQuery.isError ? <ErrorState>{getErrorMessage(clientsQuery.error)}</ErrorState> : null}
@@ -139,7 +139,7 @@ export function PTClientsPage() {
           <div className="relative z-10 flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
             <div className="flex items-center gap-5">
               <div className="relative">
-                <img alt={focusedClient.client.name} className="h-16 w-16 rounded-full border-2 border-cyan-300 object-cover shadow-[0_0_0_2px_rgba(34,211,238,0.2)]" src={getClientAvatar(focusedClient)} />
+                <img alt={focusedClient.client.name} className="h-16 w-16 rounded-full border-2 border-pink-300 object-cover shadow-[0_0_0_2px_rgba(244,114,182,0.16)]" src={getClientAvatar(focusedClient)} />
                 <div className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-[var(--surface-1)] bg-emerald-400 text-slate-950">
                   <Check className="h-3 w-3" />
                 </div>
@@ -147,8 +147,8 @@ export function PTClientsPage() {
 
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-3xl font-extrabold tracking-tight text-cyan-300 md:text-4xl">{focusedClient.client.name}</h1>
-                  <span className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-cyan-200">Học viên trọng điểm</span>
+                  <h1 className="text-3xl font-extrabold tracking-tight text-[var(--accent-cyan)] md:text-4xl">{focusedClient.client.name}</h1>
+                  <span className="rounded-full border border-pink-200 bg-pink-100 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-pink-700">Học viên trọng điểm</span>
                 </div>
                 <p className="mt-2 flex items-center gap-2 text-sm text-[var(--text-secondary)]">
                   <MapPin className="h-4 w-4" />
@@ -158,15 +158,15 @@ export function PTClientsPage() {
             </div>
 
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-8">
-              <StatPill label="Cân nặng hiện tại" value={getClientWeight(focusedClient)} accent="text-cyan-300" />
+              <StatPill label="Cân nặng hiện tại" value={getClientWeight(focusedClient)} accent="text-[var(--accent-cyan)]" />
               <div className="hidden h-10 w-px bg-white/10 lg:block" />
               <StatPill label="Tuân thủ" value={`${focusedClient.disciplineScore}%`} accent="text-emerald-300" />
               <div className="flex flex-col gap-2">
-                <Link to={`/clients/${focusedClient.client.id}`} onClick={() => handleFocusClient(focusedClient)} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-300 to-fuchsia-400 px-5 py-3 text-sm font-bold uppercase tracking-[0.22em] text-slate-950 transition hover:brightness-105">
+                <Link to={`/clients/${focusedClient.client.id}`} onClick={() => handleFocusClient(focusedClient)} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-rose-400 to-pink-400 px-5 py-3 text-sm font-bold uppercase tracking-[0.22em] text-white transition hover:brightness-105">
                   <Info className="h-4 w-4" />
                   Sửa giáo án
                 </Link>
-                <button type="button" className="inline-flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--text-secondary)] transition hover:text-cyan-300">
+                <button type="button" className="inline-flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--text-secondary)] transition hover:text-[var(--accent-cyan)]">
                   <Users className="h-4 w-4" />
                   Chuyển học viên
                 </button>
@@ -178,9 +178,9 @@ export function PTClientsPage() {
 
       <section className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="inline-flex items-center gap-2 rounded-2xl border border-white/8 bg-white/4 px-4 py-3 text-sm text-[var(--text-secondary)]">
-          <Filter className="h-4 w-4 text-cyan-300" />
+          <Filter className="h-4 w-4 text-[var(--accent-cyan)]" />
           <span>
-            Đang hiển thị phân tích cho: <strong className="text-cyan-300">{focusedClient?.client.name ?? 'Chưa chọn trọng tâm'}</strong>
+            Đang hiển thị phân tích cho: <strong className="text-[var(--accent-cyan)]">{focusedClient?.client.name ?? 'Chưa chọn trọng tâm'}</strong>
           </span>
         </div>
 
@@ -199,11 +199,11 @@ export function PTClientsPage() {
         {!hasClients ? (
           <section className="glass-card flex flex-col justify-between rounded-[26px] p-6">
             <div>
-              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-cyan-300/20 bg-cyan-300/10 text-cyan-200">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-pink-200 bg-pink-50 text-[var(--accent-cyan)]">
                 <Users className="h-7 w-7" />
               </div>
               <h3 className="mt-5 text-2xl font-bold text-[var(--text-primary)]">Chưa có học viên trong danh sách</h3>
-              <p className="mt-3 text-sm leading-7 text-[var(--text-secondary)]">Nhập email của tài khoản học viên đã đăng ký. He thong se gui loi moi, hoc vien can chap nhan de tro thanh hoc vien cua ban.</p>
+              <p className="mt-3 text-sm leading-7 text-[var(--text-secondary)]">Nhập email của tài khoản học viên đã đăng ký. Hệ thống sẽ gửi lời mời, học viên cần chấp nhận để trở thành học viên của bạn.</p>
             </div>
 
             <div className="mt-6 grid gap-3 text-sm text-[var(--text-secondary)] md:grid-cols-3">
@@ -238,7 +238,7 @@ export function PTClientsPage() {
               <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]" />
               <input
                 {...form.register('email')}
-                className="w-full rounded-2xl border border-white/10 bg-[#101114] py-3 pl-11 pr-4 text-sm text-[var(--text-primary)] outline-none transition placeholder:text-white/25 focus:border-cyan-300"
+                className="w-full rounded-2xl border border-pink-100 bg-white/80 py-3 pl-11 pr-4 text-sm text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-muted)] focus:border-pink-400"
                 placeholder="student@formos.app"
                 type="email"
                 autoComplete="email"
@@ -253,13 +253,13 @@ export function PTClientsPage() {
             >
               {addClientMutation.isPending ? 'Đang thêm học viên...' : 'Thêm học viên'}
             </button>
-            <p className="text-xs leading-6 text-[var(--text-muted)]">Email phai la tai khoan hoc vien da ton tai. Hoc vien can chap nhan loi moi truoc khi lien ket.</p>
+            <p className="text-xs leading-6 text-[var(--text-muted)]">Email phải là tài khoản học viên đã tồn tại. Học viên cần chấp nhận lời mời trước khi liên kết.</p>
           </form>
         </section>
       </section>
 
       <section>
-        <div className="mb-4 flex items-center gap-2 text-cyan-300">
+        <div className="mb-4 flex items-center gap-2 text-[var(--accent-cyan)]">
           <TrendingUp className="h-5 w-5" />
           <h2 className="text-xl font-black uppercase tracking-[0.22em]">So sánh hiệu suất nhanh</h2>
         </div>
@@ -282,7 +282,7 @@ export function PTClientsPage() {
                   <td className="py-4">
                     <div className="flex items-center gap-3">
                       <div className={`h-2 w-2 rounded-full ${getComparisonDotClass(item)}`} />
-                      <span className={`font-bold ${focusedClient?.client.id === item.client.id ? 'text-cyan-300' : 'text-[var(--text-primary)]'}`}>{item.client.name}</span>
+                      <span className={`font-bold ${focusedClient?.client.id === item.client.id ? 'text-[var(--accent-cyan)]' : 'text-[var(--text-primary)]'}`}>{item.client.name}</span>
                     </div>
                   </td>
                   <td className="py-4">
@@ -299,10 +299,10 @@ export function PTClientsPage() {
                   </td>
                   <td className="py-4 text-right">
                     <div className="inline-flex items-center gap-2">
-                       <Link to={`/clients/${item.client.id}`} onClick={() => handleFocusClient(item)} className="rounded-xl border border-cyan-300/20 bg-cyan-300/10 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.22em] text-cyan-200 transition hover:bg-cyan-300/18">
+                        <Link to={`/clients/${item.client.id}`} onClick={() => handleFocusClient(item)} className="rounded-xl border border-pink-200 bg-pink-100 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.22em] text-pink-700 transition hover:bg-pink-200/70">
                         Mở
                       </Link>
-                      <button className="text-[var(--text-secondary)] transition hover:text-cyan-300">
+                      <button className="text-[var(--text-secondary)] transition hover:text-[var(--accent-cyan)]">
                         <MoreVertical className="h-4 w-4" />
                       </button>
                     </div>
@@ -314,7 +314,7 @@ export function PTClientsPage() {
         </div>
       </section>
 
-      <button type="button" className="fixed bottom-10 right-10 z-30 hidden h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-cyan-300 to-fuchsia-500 text-slate-950 shadow-[0_20px_40px_rgba(0,0,0,0.35)] transition hover:scale-110 active:scale-95 lg:flex">
+      <button type="button" className="fixed bottom-10 right-10 z-30 hidden h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-rose-400 to-pink-400 text-white shadow-[0_20px_40px_rgba(0,0,0,0.2)] transition hover:scale-110 active:scale-95 lg:flex">
         <UserPlus className="h-6 w-6" />
       </button>
     </div>

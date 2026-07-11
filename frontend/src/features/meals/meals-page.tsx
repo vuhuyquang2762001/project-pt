@@ -207,13 +207,13 @@ export function MealsPage() {
   return (
     <>
       <div className="relative space-y-6 pb-20">
-        <section className={`glass-card rounded-[24px] border px-5 py-4 ${canManageMeals ? 'border-fuchsia-300/18 bg-fuchsia-400/6' : 'border-cyan-300/18 bg-cyan-300/6'}`}>
+        <section className={`glass-card rounded-[24px] border px-5 py-4 ${canManageMeals ? 'border-pink-200 bg-pink-50/70' : 'border-rose-200 bg-rose-50/70'}`}>
           <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.24em] text-[var(--text-muted)]">Học viên đang xem</p>
               <p className="mt-1 text-sm text-[var(--text-secondary)]">{canManageMeals ? `PT đang xử lý meal log của ${viewData.student.name}, bao gồm cả ảnh đính kèm theo từng bữa.` : 'Học viên đang xem dữ liệu dinh dưỡng cá nhân của mình.'}</p>
             </div>
-            <span className={`inline-flex rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] ${canManageMeals ? 'border border-fuchsia-300/20 bg-fuchsia-400/10 text-fuchsia-200' : 'border border-cyan-300/20 bg-cyan-300/10 text-cyan-200'}`}>
+            <span className={`inline-flex rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] ${canManageMeals ? 'border border-pink-200 bg-pink-100 text-pink-700' : 'border border-rose-200 bg-rose-100 text-rose-700'}`}>
               {canManageMeals ? 'PT chỉnh meal' : 'Học viên tự ghi meal'}
             </span>
           </div>
@@ -234,7 +234,7 @@ export function MealsPage() {
                 type="button"
                 onClick={() => setSelectedDate(today)}
                 disabled={selectedDate === today}
-                className="rounded-xl border border-cyan-300/25 bg-cyan-300/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.24em] text-cyan-100 transition hover:border-cyan-300 hover:bg-cyan-300/16 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-xl border border-pink-200 bg-pink-100 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.24em] text-pink-700 transition hover:bg-pink-200/70 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Hôm nay
               </button>
@@ -243,7 +243,7 @@ export function MealsPage() {
               type="date"
               value={selectedDate}
               onChange={(event) => setSelectedDate(event.target.value)}
-              className="w-full rounded-2xl border border-white/10 bg-[rgba(12,14,24,0.82)] px-4 py-3 text-sm outline-none transition focus:border-cyan-300"
+              className="w-full rounded-2xl border border-pink-100 bg-white/82 px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition focus:border-pink-400"
             />
           </div>
         </section>
@@ -280,7 +280,7 @@ export function MealsPage() {
                 </div>
               </div>
               <div className="mt-5 grid grid-cols-3 gap-3 text-center">
-                <MealMacroStat label="Đạm" value={`${macroConsumed.protein} / ${macroTargets.protein}`} accent="text-cyan-300" />
+                <MealMacroStat label="Đạm" value={`${macroConsumed.protein} / ${macroTargets.protein}`} accent="text-[var(--accent-cyan)]" />
                 <MealMacroStat label="Tinh bột" value={`${macroConsumed.carbs} / ${macroTargets.carbs}`} accent="text-emerald-300" bordered />
                 <MealMacroStat label="Chất béo" value={`${macroConsumed.fats} / ${macroTargets.fats}`} accent="text-white" />
               </div>
@@ -291,13 +291,13 @@ export function MealsPage() {
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--text-secondary)]">Nước uống</p>
                   <div className="mt-3 flex items-baseline gap-2">
-                    <span className="text-3xl font-extrabold text-cyan-300">{viewData.meals.hydration.current.toFixed(1)}</span>
+                    <span className="text-3xl font-extrabold text-[var(--accent-cyan)]">{viewData.meals.hydration.current.toFixed(1)}</span>
                     <span className="text-sm text-[var(--text-secondary)]">/ {hydrationTarget.toFixed(1)} L</span>
                   </div>
                 </div>
                 <div className="flex gap-1.5">
                   {[1, 0.8, 0.6, 0.4, 0.15].map((opacity, index) => (
-                    <div key={index} className="h-10 w-1.5 rounded-full bg-cyan-300" style={{ opacity, boxShadow: index === 0 ? '0 0 10px rgba(0,240,255,0.55)' : undefined }} />
+                    <div key={index} className="h-10 w-1.5 rounded-full bg-pink-400" style={{ opacity, boxShadow: index === 0 ? '0 0 10px rgba(244,114,182,0.25)' : undefined }} />
                   ))}
                 </div>
               </div>
@@ -312,7 +312,7 @@ export function MealsPage() {
                   <p className="mt-2 text-sm text-[var(--text-secondary)]">Scan đã được bỏ. Khi tạo meal, học viên có thể đính kèm ảnh món ăn để PT xem và ước lượng tương đối theo từng bữa.</p>
                 </div>
                 {canCreateMeals ? (
-                  <button type="button" onClick={openCreateModal} className="inline-flex items-center justify-center gap-2 rounded-2xl border border-cyan-300/30 bg-cyan-300/10 px-5 py-3 text-sm font-semibold text-cyan-100 transition hover:border-cyan-300 hover:bg-cyan-300/16">
+                  <button type="button" onClick={openCreateModal} className="inline-flex items-center justify-center gap-2 rounded-2xl border border-pink-200 bg-pink-100 px-5 py-3 text-sm font-semibold text-pink-700 transition hover:bg-pink-200/70">
                     <Plus className="h-4 w-4" />
                     Tạo meal cho {getMealTypeLabel(selectedMealType).toLowerCase()}
                   </button>
@@ -343,7 +343,7 @@ export function MealsPage() {
                       <div className="min-w-0">
                         <h3 className="text-base font-semibold text-[var(--text-primary)]">{item.title}</h3>
                         <p className="mt-1 text-sm text-[var(--text-secondary)]">{item.subtitle}</p>
-                        {item.photoUrl ? <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.24em] text-cyan-200">Có ảnh đính kèm để PT xem</p> : null}
+                        {item.photoUrl ? <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.24em] text-pink-700">Có ảnh đính kèm để PT xem</p> : null}
                         {item.note ? <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">{item.note}</p> : null}
                       </div>
                     </div>
@@ -381,7 +381,7 @@ export function MealsPage() {
         </div>
 
         {canCreateMeals ? (
-          <button type="button" onClick={openCreateModal} className="fixed bottom-10 right-10 z-30 hidden h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-cyan-300 to-fuchsia-500 text-slate-950 shadow-[0_20px_40px_rgba(0,0,0,0.35)] transition hover:scale-110 active:scale-95 lg:flex">
+          <button type="button" onClick={openCreateModal} className="fixed bottom-10 right-10 z-30 hidden h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-rose-400 to-pink-400 text-white shadow-[0_20px_40px_rgba(0,0,0,0.2)] transition hover:scale-110 active:scale-95 lg:flex">
             <Plus className="h-5 w-5" />
           </button>
         ) : null}
@@ -422,7 +422,7 @@ export function MealsPage() {
 
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.24em] text-[var(--text-muted)]">Ảnh món ăn</p>
-                  <label className="mt-3 flex cursor-pointer flex-col items-center gap-2 rounded-[24px] border border-dashed border-white/12 bg-white/4 px-4 py-8 text-center transition hover:border-cyan-300/40 hover:bg-cyan-300/5">
+                  <label className="mt-3 flex cursor-pointer flex-col items-center gap-2 rounded-[24px] border border-dashed border-pink-200 bg-white/75 px-4 py-8 text-center transition hover:border-pink-300 hover:bg-pink-50">
                     <span className="text-sm font-semibold text-[var(--text-primary)]">{draft.photo ? draft.photo.name : 'Tải ảnh bữa ăn lên'}</span>
                     <span className="text-xs text-[var(--text-secondary)]">JPG, PNG, WEBP. Dùng để PT xem và ước lượng tương đối khẩu phần.</span>
                     <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => setDraft((current) => ({ ...current, photo: event.target.files?.[0] ?? null }))} className="hidden" />
@@ -438,7 +438,7 @@ export function MealsPage() {
                     onChange={(event) => setDraft((current) => ({ ...current, note: event.target.value }))}
                     placeholder="Ví dụ: Ăn ngoài, ước lượng bằng mắt, nhờ PT check khẩu phần giúp."
                     rows={3}
-                    className="mt-2 w-full rounded-[24px] border border-white/10 bg-[rgba(12,14,24,0.82)] px-4 py-3 text-sm outline-none transition focus:border-cyan-300"
+                    className="mt-2 w-full rounded-[24px] border border-pink-100 bg-white/82 px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition focus:border-pink-400"
                   />
                 </label>
 
@@ -446,7 +446,7 @@ export function MealsPage() {
                   {draft.foods.map((food, index) => (
                     <div key={index} className="rounded-[24px] border border-white/10 bg-white/4 p-4">
                       <div className="flex items-center justify-between gap-3">
-                        <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-200">Món {index + 1}</p>
+                        <p className="text-sm font-bold uppercase tracking-[0.2em] text-[var(--accent-cyan)]">Món {index + 1}</p>
                         {draft.foods.length > 1 ? (
                           <button type="button" onClick={() => setDraft((current) => ({ ...current, foods: current.foods.filter((_, itemIndex) => itemIndex !== index) }))} className="text-xs font-semibold text-rose-200 transition hover:text-rose-100">
                             Xóa món
@@ -465,7 +465,7 @@ export function MealsPage() {
                   ))}
                 </div>
 
-                <button type="button" onClick={() => setDraft((current) => ({ ...current, foods: [...current.foods, createEmptyFoodDraft()] }))} className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/4 px-4 py-3 text-sm font-semibold text-[var(--text-secondary)] transition hover:border-cyan-300/30 hover:text-white">
+                <button type="button" onClick={() => setDraft((current) => ({ ...current, foods: [...current.foods, createEmptyFoodDraft()] }))} className="inline-flex items-center gap-2 rounded-2xl border border-pink-100 bg-white/75 px-4 py-3 text-sm font-semibold text-[var(--text-secondary)] transition hover:border-pink-300 hover:text-[var(--accent-cyan)]">
                   <Plus className="h-4 w-4" />
                   Thêm món vào bữa này
                 </button>
@@ -494,7 +494,7 @@ function MealInput({ label, value, onChange, placeholder, type = 'text' }: { lab
   return (
     <label className="block">
       <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-muted)]">{label}</p>
-      <input type={type} value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} className="mt-2 w-full rounded-2xl border border-white/10 bg-[rgba(12,14,24,0.82)] px-4 py-3 text-sm outline-none transition focus:border-cyan-300" />
+      <input type={type} value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} className="mt-2 w-full rounded-2xl border border-pink-100 bg-white/82 px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition focus:border-pink-400" />
     </label>
   )
 }

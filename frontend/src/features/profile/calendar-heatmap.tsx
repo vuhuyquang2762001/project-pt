@@ -7,6 +7,12 @@ type Props = {
   workoutDates: string[]
 }
 
+type HeatmapCell = {
+  date: string
+  day: number
+  workout: boolean
+}
+
 export function CalendarHeatmap({ workoutDates }: Props) {
   const set = useMemo(() => new Set(workoutDates), [workoutDates])
 
@@ -21,7 +27,7 @@ export function CalendarHeatmap({ workoutDates }: Props) {
       return { date: dateStr, day: d.getDay(), workout: set.has(dateStr) }
     })
 
-    const weeks: (typeof cells)[][] = []
+    const weeks: HeatmapCell[][] = []
     for (let i = 0; i < cells.length; i += 7) {
       weeks.push(cells.slice(i, i + 7))
     }
@@ -30,7 +36,6 @@ export function CalendarHeatmap({ workoutDates }: Props) {
     for (let w = 0; w < weeks.length; w++) {
       const first = weeks[w][0]
       if (first && Number(first.date.slice(8, 10)) <= 7) {
-        const month = first.date.slice(0, 7)
         const viMonth = new Date(first.date + 'T00:00:00').toLocaleDateString('vi-VN', { month: 'short' })
         monthLabels.push({ label: viMonth, weekIndex: w })
       }

@@ -175,13 +175,13 @@ export function TrackerPage() {
 
   return (
     <div className="space-y-6 pb-20">
-      <section className={`glass-card rounded-[24px] border px-5 py-4 ${isPtView ? 'border-fuchsia-300/18 bg-fuchsia-400/6' : 'border-cyan-300/18 bg-cyan-300/6'}`}>
+      <section className={`glass-card rounded-[24px] border px-5 py-4 ${isPtView ? 'border-pink-200 bg-pink-50/70' : 'border-rose-200 bg-rose-50/70'}`}>
         <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.24em] text-[var(--text-muted)]">Màn recovery tracker</p>
             <p className="mt-1 text-sm text-[var(--text-secondary)]">{isPtView ? `PT đang theo dõi water và sleep thật của ${subjectName}. Dữ liệu tự đồng bộ mỗi 5 giây để dashboard của học viên luôn bám số liệu mới nhất.` : 'Học viên tự ghi nhận nước uống và giấc ngủ để dashboard phản ánh đúng dữ liệu phục hồi thực tế.'}</p>
           </div>
-          <span className={`inline-flex rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] ${isPtView ? 'border border-fuchsia-300/20 bg-fuchsia-400/10 text-fuchsia-200' : 'border border-cyan-300/20 bg-cyan-300/10 text-cyan-200'}`}>
+          <span className={`inline-flex rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] ${isPtView ? 'border border-pink-200 bg-pink-100 text-pink-700' : 'border border-rose-200 bg-rose-100 text-rose-700'}`}>
             {isPtView ? 'PT chỉ theo dõi' : 'Học viên tự log'}
           </span>
         </div>
@@ -189,7 +189,7 @@ export function TrackerPage() {
 
       <section className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <h1 className="text-4xl font-extrabold tracking-tight text-[#8cf6ff] md:text-5xl">Daily của {subjectName}</h1>
+          <h1 className="text-4xl font-extrabold tracking-tight text-[var(--accent-cyan)] md:text-5xl">Daily của {subjectName}</h1>
           <p className="mt-2 text-sm text-[var(--text-secondary)]">Tối ưu hydration và giấc ngủ cho ngày {formatSelectedDate(selectedDate)} để dashboard có đủ dữ liệu phục hồi.</p>
         </div>
 
@@ -200,7 +200,7 @@ export function TrackerPage() {
               type="button"
               onClick={() => setSelectedDate(today)}
               disabled={selectedDate === today}
-              className="rounded-xl border border-cyan-300/25 bg-cyan-300/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.24em] text-cyan-100 transition hover:border-cyan-300 hover:bg-cyan-300/16 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-xl border border-pink-200 bg-pink-100 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.24em] text-pink-700 transition hover:bg-pink-200/70 disabled:cursor-not-allowed disabled:opacity-50"
             >
               Hôm nay
             </button>
@@ -209,7 +209,7 @@ export function TrackerPage() {
             type="date"
             value={selectedDate}
             onChange={(event) => setSelectedDate(event.target.value)}
-            className="w-full rounded-2xl border border-white/10 bg-[rgba(12,14,24,0.82)] px-4 py-3 text-sm outline-none transition focus:border-cyan-300"
+            className="w-full rounded-2xl border border-pink-100 bg-white/82 px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition focus:border-pink-400"
           />
         </div>
       </section>
@@ -225,10 +225,10 @@ export function TrackerPage() {
           <div className="flex items-center justify-between gap-4">
             <div>
               <Eyebrow>Hydration Grid</Eyebrow>
-              <h2 className="mt-3 text-2xl font-extrabold text-cyan-200">Theo dõi nước uống</h2>
+              <h2 className="mt-3 text-2xl font-extrabold text-[var(--accent-cyan)]">Theo dõi nước uống</h2>
               <p className="mt-2 text-sm text-[var(--text-secondary)]">Mục tiêu ngày: {formatWaterLiters(waterGoalMl)}L ({WATER_UNITS} đơn vị 250ml)</p>
             </div>
-            <div className="rounded-3xl border border-cyan-300/20 bg-cyan-300/10 p-4 text-cyan-200 shadow-[0_0_15px_rgba(0,240,255,0.2)]">
+            <div className="rounded-3xl border border-pink-200 bg-pink-50 p-4 text-[var(--accent-cyan)] shadow-[0_10px_24px_rgba(244,114,182,0.12)]">
               <Droplets className="h-7 w-7" />
             </div>
           </div>
@@ -243,9 +243,9 @@ export function TrackerPage() {
                   type="button"
                   onClick={() => toggleWaterUnit(index)}
                   disabled={!canEditTracker || addWaterMutation.isPending || deleteWaterMutation.isPending}
-                  className={`group rounded-[24px] border p-4 text-center transition disabled:cursor-not-allowed disabled:opacity-80 ${canEditTracker ? 'active:scale-95' : ''} ${isActive ? 'border-cyan-300/40 bg-cyan-300/10 shadow-[0_0_15px_rgba(0,240,255,0.18)]' : 'bg-white/4'} ${canEditTracker ? 'hover:border-cyan-300/30 hover:bg-cyan-300/5' : ''}`}
+                  className={`group rounded-[24px] border p-4 text-center transition disabled:cursor-not-allowed disabled:opacity-80 ${canEditTracker ? 'active:scale-95' : ''} ${isActive ? 'border-pink-300 bg-pink-50 shadow-[0_10px_22px_rgba(244,114,182,0.1)]' : 'border-pink-100 bg-white/60'} ${canEditTracker ? 'hover:border-pink-200 hover:bg-white/80' : ''}`}
                 >
-                  <Droplets className={`mx-auto h-9 w-9 transition ${isActive ? 'fill-current text-cyan-300' : `text-[var(--text-secondary)] ${canEditTracker ? 'group-hover:text-cyan-200' : ''}`}`} />
+                  <Droplets className={`mx-auto h-9 w-9 transition ${isActive ? 'fill-current text-[var(--accent-cyan)]' : `text-[var(--text-secondary)] ${canEditTracker ? 'group-hover:text-pink-600' : ''}`}`} />
                   <p className="mt-2 text-xs font-semibold text-[var(--text-secondary)]">250ml</p>
                 </button>
               )
@@ -256,7 +256,7 @@ export function TrackerPage() {
             <div className="flex items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.24em] text-[var(--text-muted)]">Current volume</p>
-                <p className="mt-2 text-4xl font-extrabold text-cyan-200">{currentWaterMl}<span className="ml-2 text-sm font-medium text-[var(--text-secondary)]">/ {waterGoalMl}ml</span></p>
+                <p className="mt-2 text-4xl font-extrabold text-[var(--accent-cyan)]">{currentWaterMl}<span className="ml-2 text-sm font-medium text-[var(--text-secondary)]">/ {waterGoalMl}ml</span></p>
               </div>
               <div className="flex items-center gap-2 text-emerald-200">
                 <TrendingUp className="h-4 w-4" />
@@ -264,7 +264,7 @@ export function TrackerPage() {
               </div>
             </div>
             <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/8">
-              <div className="h-full rounded-full bg-gradient-to-r from-cyan-300 to-cyan-500" style={{ width: `${hydrationPercent}%` }} />
+              <div className="h-full rounded-full bg-gradient-to-r from-pink-400 to-rose-400" style={{ width: `${hydrationPercent}%` }} />
             </div>
             <p className="mt-3 text-sm text-[var(--text-secondary)]">{canEditTracker ? 'Chạm vào giọt sáng để bớt 1 đơn vị nước gần nhất. Chạm vào giọt tối để thêm 250ml.' : 'PT chỉ theo dõi tiến độ nước của học viên trên ngày đang chọn.'}</p>
           </div>
@@ -274,10 +274,10 @@ export function TrackerPage() {
           <div className="flex items-center justify-between gap-4">
             <div>
               <Eyebrow className="text-[var(--accent-pink)]">Sleep Telemetry</Eyebrow>
-              <h2 className="mt-3 text-2xl font-extrabold text-fuchsia-200">Theo dõi giấc ngủ</h2>
+              <h2 className="mt-3 text-2xl font-extrabold text-pink-700">Theo dõi giấc ngủ</h2>
               <p className="mt-2 text-sm text-[var(--text-secondary)]">{canEditTracker ? 'Lưu một bản ghi ngủ cho ngày đang chọn để dashboard đọc đúng giờ ngủ và chất lượng phục hồi.' : 'PT xem bản ghi ngủ theo ngày của học viên, dữ liệu được tự làm mới định kỳ để phục vụ dashboard.'}</p>
             </div>
-            <div className="rounded-3xl border border-fuchsia-300/20 bg-fuchsia-400/10 p-4 text-fuchsia-200 shadow-[0_0_15px_rgba(254,0,254,0.16)]">
+            <div className="rounded-3xl border border-pink-200 bg-pink-50 p-4 text-pink-700 shadow-[0_10px_24px_rgba(244,114,182,0.12)]">
               <MoonStar className="h-7 w-7" />
             </div>
           </div>
@@ -286,11 +286,11 @@ export function TrackerPage() {
             <div className="space-y-4">
               <label className="block rounded-[24px] border border-white/8 bg-white/4 p-4">
                 <p className="text-xs font-bold uppercase tracking-[0.24em] text-[var(--text-muted)]">Giờ đi ngủ</p>
-                <input type="time" value={bedtime} onChange={(event) => setBedtime(event.target.value)} disabled={!canEditTracker} className="mt-3 w-full border-none bg-transparent p-0 text-3xl font-bold text-fuchsia-200 outline-none focus:ring-0 disabled:cursor-not-allowed disabled:text-fuchsia-200/70" />
+                <input type="time" value={bedtime} onChange={(event) => setBedtime(event.target.value)} disabled={!canEditTracker} className="mt-3 w-full border-none bg-transparent p-0 text-3xl font-bold text-pink-600 outline-none focus:ring-0 disabled:cursor-not-allowed disabled:text-pink-300" />
               </label>
               <label className="block rounded-[24px] border border-white/8 bg-white/4 p-4">
                 <p className="text-xs font-bold uppercase tracking-[0.24em] text-[var(--text-muted)]">Giờ thức dậy</p>
-                <input type="time" value={wakeTime} onChange={(event) => setWakeTime(event.target.value)} disabled={!canEditTracker} className="mt-3 w-full border-none bg-transparent p-0 text-3xl font-bold text-fuchsia-200 outline-none focus:ring-0 disabled:cursor-not-allowed disabled:text-fuchsia-200/70" />
+                <input type="time" value={wakeTime} onChange={(event) => setWakeTime(event.target.value)} disabled={!canEditTracker} className="mt-3 w-full border-none bg-transparent p-0 text-3xl font-bold text-pink-600 outline-none focus:ring-0 disabled:cursor-not-allowed disabled:text-pink-300" />
               </label>
             </div>
 
@@ -306,7 +306,7 @@ export function TrackerPage() {
                       type="button"
                       onClick={() => setSleepQuality(item.value)}
                       disabled={!canEditTracker}
-                      className={`rounded-2xl px-2 py-3 text-center transition disabled:cursor-not-allowed disabled:opacity-80 ${isActive ? 'scale-105 bg-fuchsia-400/12 text-white' : 'opacity-50 grayscale'} ${canEditTracker ? 'hover:bg-fuchsia-400/8 hover:opacity-80 hover:grayscale-0' : ''}`}
+                    className={`rounded-2xl px-2 py-3 text-center transition disabled:cursor-not-allowed disabled:opacity-80 ${isActive ? 'scale-105 bg-pink-100 text-pink-700' : 'opacity-60 grayscale'} ${canEditTracker ? 'hover:bg-pink-50 hover:opacity-90 hover:grayscale-0' : ''}`}
                     >
                       <span className="text-3xl">{item.emoji}</span>
                       <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em]">{item.label}</p>
@@ -317,22 +317,22 @@ export function TrackerPage() {
 
               <div className="mt-6">
                 <div className="h-1.5 overflow-hidden rounded-full bg-white/8">
-                  <div className="h-full rounded-full bg-gradient-to-r from-fuchsia-400 to-fuchsia-300 shadow-[0_0_8px_rgba(254,0,254,0.5)]" style={{ width: `${sleepEfficiency}%` }} />
+                  <div className="h-full rounded-full bg-gradient-to-r from-pink-500 to-rose-400 shadow-[0_0_8px_rgba(244,114,182,0.25)]" style={{ width: `${sleepEfficiency}%` }} />
                 </div>
                 <div className="mt-3 flex items-center justify-between text-sm">
                   <span className="text-[var(--text-secondary)]">Hiệu quả phục hồi</span>
-                  <span className="font-semibold text-fuchsia-200">{sleepEfficiency}%</span>
+                  <span className="font-semibold text-pink-600">{sleepEfficiency}%</span>
                 </div>
               </div>
 
               <div className="mt-5 grid grid-cols-2 gap-3 text-sm">
-                <div className="rounded-[22px] border border-white/8 bg-slate-950/35 px-4 py-4">
+                <div className="rounded-[22px] border border-pink-100 bg-white/80 px-4 py-4">
                   <p className="text-[var(--text-secondary)]">Số giờ ngủ</p>
-                  <p className="mt-2 text-2xl font-bold text-white">{sleepHours.toFixed(1)}h</p>
+                  <p className="mt-2 text-2xl font-bold text-[var(--text-primary)]">{sleepHours.toFixed(1)}h</p>
                 </div>
-                <div className="rounded-[22px] border border-white/8 bg-slate-950/35 px-4 py-4">
+                <div className="rounded-[22px] border border-pink-100 bg-white/80 px-4 py-4">
                   <p className="text-[var(--text-secondary)]">Trạng thái</p>
-                  <p className="mt-2 text-2xl font-bold text-fuchsia-200">{readiness}</p>
+                  <p className="mt-2 text-2xl font-bold text-pink-600">{readiness}</p>
                 </div>
               </div>
             </div>
@@ -354,7 +354,7 @@ export function TrackerPage() {
               type="button"
               onClick={() => saveSleepMutation.mutate()}
               disabled={!canEditTracker || saveSleepMutation.isPending}
-              className="rounded-2xl bg-gradient-to-r from-fuchsia-500 to-fuchsia-300 px-6 py-3 text-sm font-extrabold uppercase tracking-[0.24em] text-slate-950 shadow-[0_0_15px_rgba(254,0,254,0.2)] transition hover:brightness-110 disabled:opacity-60"
+              className="rounded-2xl bg-gradient-to-r from-rose-400 to-pink-400 px-6 py-3 text-sm font-extrabold uppercase tracking-[0.24em] text-white shadow-[0_12px_22px_rgba(244,114,182,0.22)] transition hover:brightness-110 disabled:opacity-60"
             >
               {saveSleepMutation.isPending ? 'Đang lưu giấc ngủ...' : 'Lưu dữ liệu ngủ'}
             </button>
@@ -369,7 +369,7 @@ export function TrackerPage() {
               <p className="text-xs font-bold uppercase tracking-[0.24em] text-[var(--text-muted)]">Tổng ngủ ngày này</p>
               <p className="mt-2 text-3xl font-extrabold">{sleepHours.toFixed(1)}h</p>
             </div>
-            <MoonStar className="h-8 w-8 text-fuchsia-200/70" />
+            <MoonStar className="h-8 w-8 text-pink-400/80" />
           </div>
         </GlassSection>
 
@@ -379,7 +379,7 @@ export function TrackerPage() {
               <p className="text-xs font-bold uppercase tracking-[0.24em] text-[var(--text-muted)]">Tiến độ nước</p>
               <p className="mt-2 text-3xl font-extrabold">{formatWaterLiters(currentWaterMl)}L</p>
             </div>
-            <Droplets className="h-8 w-8 text-cyan-200/70" />
+            <Droplets className="h-8 w-8 text-[var(--accent-cyan)]/70" />
           </div>
         </GlassSection>
 

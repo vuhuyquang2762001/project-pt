@@ -67,25 +67,25 @@ export function DashboardPage() {
   const dashboardResponse = isPtView ? ptDashboardQuery.data : studentDashboardQuery.data
   const isLoading = isPtView ? ptDashboardQuery.isLoading : studentDashboardQuery.isLoading
 
-  const selectedStudentName = isPtView ? activeStudent?.name ?? 'Chua chon hoc vien' : 'Hom nay'
+  const selectedStudentName = isPtView ? activeStudent?.name ?? 'Chưa chọn học viên' : 'Hôm nay'
 
   const dashboardStats = useMemo(() => {
     const data = dashboardResponse
 
     if (!isPtView) {
       return [
-        { label: 'Ky luat', value: String(data?.discipline.score ?? 0), note: `${selectedStudentName}`, accent: 'cyan' as const },
-        { label: 'Nuoc uong', value: `${((data?.todayWater.amount ?? 0) / 1000).toFixed(1)}L`, note: 'Hom nay', accent: 'pink' as const },
-        { label: 'Giac ngu', value: `${data?.todaySleep?.hours ?? 0}h`, note: 'Phuc hoi hien tai', accent: 'green' as const },
-        { label: 'Calo', value: `${(data?.todayCalories.consumed ?? 0).toLocaleString('en-US')}`, note: 'Da nap hom nay', accent: 'cyan' as const },
+        { label: 'Kỷ luật', value: String(data?.discipline.score ?? 0), note: `${selectedStudentName}`, accent: 'cyan' as const },
+        { label: 'Nước uống', value: `${((data?.todayWater.amount ?? 0) / 1000).toFixed(1)}L`, note: 'Hôm nay', accent: 'pink' as const },
+        { label: 'Giấc ngủ', value: `${data?.todaySleep?.hours ?? 0}h`, note: 'Phục hồi hiện tại', accent: 'green' as const },
+        { label: 'Calo', value: `${(data?.todayCalories.consumed ?? 0).toLocaleString('en-US')}`, note: 'Đã nạp hôm nay', accent: 'cyan' as const },
       ]
     }
 
     return [
-      { label: 'Ky luat', value: String(data?.discipline.score ?? 0), note: `${selectedStudentName} hom nay`, accent: 'cyan' as const },
-      { label: 'Nuoc uong', value: `${((data?.todayWater.amount ?? 0) / 1000).toFixed(1)}L`, note: 'Hom nay', accent: 'pink' as const },
-      { label: 'Giac ngu', value: `${data?.todaySleep?.hours ?? 0}h`, note: 'Phuc hoi hien tai', accent: 'green' as const },
-      { label: 'Calo', value: `${(data?.todayCalories.consumed ?? 0).toLocaleString('en-US')}`, note: 'Da nap hom nay', accent: 'cyan' as const },
+      { label: 'Kỷ luật', value: String(data?.discipline.score ?? 0), note: `${selectedStudentName} hôm nay`, accent: 'cyan' as const },
+      { label: 'Nước uống', value: `${((data?.todayWater.amount ?? 0) / 1000).toFixed(1)}L`, note: 'Hôm nay', accent: 'pink' as const },
+      { label: 'Giấc ngủ', value: `${data?.todaySleep?.hours ?? 0}h`, note: 'Phục hồi hiện tại', accent: 'green' as const },
+      { label: 'Calo', value: `${(data?.todayCalories.consumed ?? 0).toLocaleString('en-US')}`, note: 'Đã nạp hôm nay', accent: 'cyan' as const },
     ]
   }, [isPtView, dashboardResponse, selectedStudentName])
 
@@ -98,11 +98,11 @@ export function DashboardPage() {
 
     if (isPtView) {
       return hasFocusedStudent
-        ? ['Chua co nhan dinh AI tu du lieu that cho hoc vien nay.']
-        : ['Chon hoc vien o man HOC VIEN de tai dashboard thuc te.']
+        ? ['Chưa có nhận định AI từ dữ liệu thật cho học viên này.']
+        : ['Chọn học viên ở màn HỌC VIÊN để tải dashboard thực tế.']
     }
 
-    return ['Chua co nhan dinh AI tu du lieu that.']
+    return ['Chưa có nhận định AI từ dữ liệu thật.']
   }, [hasFocusedStudent, isPtView, dashboardResponse?.insights])
 
   const forecastWeeks = dashboardResponse?.forecastWeeks ?? '0 tuần'
@@ -114,7 +114,7 @@ export function DashboardPage() {
     <div className="space-y-6">
       <section className="grid gap-6 xl:grid-cols-[1.4fr_0.9fr]">
         <GlassSection>
-          <Eyebrow>Tong quan</Eyebrow>
+          <Eyebrow>Tổng quan</Eyebrow>
           <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {[Flame, Droplets, MoonStar, Zap].map((Icon, index) => {
               const stat = dashboardStats[index]
@@ -125,23 +125,23 @@ export function DashboardPage() {
         </GlassSection>
 
         <GlassSection>
-          <Eyebrow className="text-[var(--accent-pink)]">Bao cao AI tuan</Eyebrow>
+          <Eyebrow className="text-[var(--accent-pink)]">Báo cáo AI tuần</Eyebrow>
           <div className="mt-5 space-y-4">
             <div className="rounded-[28px] border border-white/8 bg-white/4 p-5">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-sm text-[var(--text-secondary)]">Moc dich hinh the du kien</p>
+                  <p className="text-sm text-[var(--text-secondary)]">Mốc đích hình thể dự kiến</p>
                   <p className="mt-2 text-3xl font-bold text-[var(--accent-cyan)]">{forecastWeeks}</p>
                 </div>
-                <div className="rounded-2xl border border-cyan-300/20 bg-cyan-300/10 p-3 text-cyan-200">
+                <div className="rounded-2xl border border-pink-200 bg-pink-50 p-3 text-[var(--accent-cyan)]">
                   <Rocket className="h-5 w-5" />
                 </div>
               </div>
             </div>
-            {isLoading && hasFocusedStudent ? <StateCard>Dang tai dashboard...</StateCard> : null}
-            {!hasFocusedStudent && isPtView ? <StateCard>Chua co hoc vien duoc chon. Hay vao man Hoc vien va chon 1 hoc vien de xem dashboard that.</StateCard> : null}
+            {isLoading && hasFocusedStudent ? <StateCard>Đang tải dashboard...</StateCard> : null}
+            {!hasFocusedStudent && isPtView ? <StateCard>Chưa có học viên được chọn. Hãy vào màn Học viên và chọn 1 học viên để xem dashboard thật.</StateCard> : null}
             {reportInsights.map((item) => (
-              <div key={item} className="rounded-[24px] border border-white/8 bg-slate-950/35 px-4 py-4 text-sm leading-6 text-[var(--text-secondary)]">{item}</div>
+              <div key={item} className="rounded-[24px] border border-pink-100 bg-white/80 px-4 py-4 text-sm leading-6 text-[var(--text-secondary)]">{item}</div>
             ))}
           </div>
         </GlassSection>
@@ -149,14 +149,14 @@ export function DashboardPage() {
 
       <section className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
         <GlassSection>
-          <Eyebrow className="text-[var(--accent-green)]">Lich chia buoi tap</Eyebrow>
-          {!hasFocusedStudent && isPtView ? <div className="mt-6"><StateCard>Chua co lich buoi tap vi PT chua chon hoc vien.</StateCard></div> : null}
-          {hasFocusedStudent && workoutDays.length === 0 ? <div className="mt-6"><StateCard>Chua co buoi tap nao trong tuan nay.</StateCard></div> : null}
+          <Eyebrow className="text-[var(--accent-green)]">Lịch chia buổi tập</Eyebrow>
+          {!hasFocusedStudent && isPtView ? <div className="mt-6"><StateCard>Chưa có lịch buổi tập vì PT chưa chọn học viên.</StateCard></div> : null}
+          {hasFocusedStudent && workoutDays.length === 0 ? <div className="mt-6"><StateCard>Chưa có buổi tập nào trong tuần này.</StateCard></div> : null}
           {hasFocusedStudent && workoutDays.length > 0 ? <div className="mt-6 grid gap-4 md:grid-cols-2">
             {workoutDays.map((session) => (
               <div key={`${session.day}-${session.title}`} className="rounded-[28px] border border-white/8 bg-white/4 p-5">
                 <div className="flex items-center justify-between gap-4">
-                  <span className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-cyan-200">{session.day}</span>
+                  <span className="rounded-full border border-pink-200 bg-pink-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-pink-700">{session.day}</span>
                   <span className="text-xs uppercase tracking-[0.24em] text-[var(--text-muted)]">{session.duration}</span>
                 </div>
                 <h3 className="mt-4 text-xl font-semibold">{session.title}</h3>
@@ -168,9 +168,9 @@ export function DashboardPage() {
 
         <div className="space-y-6">
           <GlassSection>
-            <Eyebrow className="text-[var(--accent-pink)]">Thu thach</Eyebrow>
-            {!hasFocusedStudent && isPtView ? <div className="mt-5"><StateCard>Chua co thu thach duoc gan vi chua chon hoc vien.</StateCard></div> : null}
-            {hasFocusedStudent && challengeCards.length === 0 ? <div className="mt-5"><StateCard>Chua co du lieu de tao thu thach.</StateCard></div> : null}
+            <Eyebrow className="text-[var(--accent-pink)]">Thử thách</Eyebrow>
+            {!hasFocusedStudent && isPtView ? <div className="mt-5"><StateCard>Chưa có thử thách được gán vì chưa chọn học viên.</StateCard></div> : null}
+            {hasFocusedStudent && challengeCards.length === 0 ? <div className="mt-5"><StateCard>Chưa có dữ liệu để tạo thử thách.</StateCard></div> : null}
             {hasFocusedStudent && challengeCards.length > 0 ? <div className="mt-5 grid gap-3">
               {challengeCards.map((card) => (
                 <div key={card.title} className="rounded-[22px] border border-white/8 bg-white/4 p-4">

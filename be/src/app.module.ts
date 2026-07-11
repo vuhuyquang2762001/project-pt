@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule, ConfigService } from '@nestjs/config';
+import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
@@ -35,37 +35,26 @@ import { SettingsModule } from './modules/settings/settings.module';
     ConfigModule.forRoot({
       isGlobal: true,
     }),
-    TypeOrmModule.forRootAsync({
-      imports: [ConfigModule],
-      inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        type: 'mssql',
-        host: config.get<string>('DB_HOST'),
-        port: 1433,
-        database: config.get<string>('DB_NAME'),
-        username: config.get<string>('DB_USER'),
-        password: config.get<string>('DB_PASSWORD'),
-        entities: [
-          Achievement,
-          BodyLog,
-          Discipline,
-          ExerciseLog,
-          Food,
-          MealLog,
-          Notification,
-          PTClient,
-          SleepLog,
-          Transformation,
-          User,
-          WaterLog,
-          Workout,
-          WeeklyPlanCompletion,
-        ],
-        synchronize: true,
-        extra: {
-          trustServerCertificate: true,
-        },
-      }),
+    TypeOrmModule.forRoot({
+      type: 'better-sqlite3',
+      database: 'data/database.sqlite',
+      entities: [
+        Achievement,
+        BodyLog,
+        Discipline,
+        ExerciseLog,
+        Food,
+        MealLog,
+        Notification,
+        PTClient,
+        SleepLog,
+        Transformation,
+        User,
+        WaterLog,
+        Workout,
+        WeeklyPlanCompletion,
+      ],
+      synchronize: true,
     }),
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'uploads'),

@@ -33,19 +33,19 @@ export const PTClientCard = memo(function PTClientCard({ client, isFocused, onFo
         event.preventDefault()
         focusStudent()
       }}
-      className={`glass-card cursor-pointer rounded-[26px] p-5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60 ${isFocused ? 'border-cyan-300/40 bg-cyan-300/6 ring-1 ring-cyan-300/30' : 'hover:border-cyan-300/30 hover:bg-white/6'}`}
+      className={`glass-card cursor-pointer rounded-[26px] p-5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-300/60 ${isFocused ? 'border-pink-300 bg-pink-50/70 ring-1 ring-pink-200' : 'hover:border-pink-200 hover:bg-white/80'}`}
     >
       <div className="flex items-start justify-between gap-3">
         <button type="button" onClick={focusStudent} className="flex min-w-0 items-start gap-4 text-left">
           <img alt={client.client.name} className={`h-14 w-14 rounded-full object-cover transition ${isFocused ? 'grayscale-0 opacity-100' : 'grayscale opacity-70 hover:grayscale-0 hover:opacity-100'}`} src={getClientAvatar(client)} />
           <div className="min-w-0">
-            <h3 className={`truncate text-xl font-bold ${isFocused ? 'text-cyan-300' : 'text-[var(--text-primary)]'}`}>{client.client.name}</h3>
+            <h3 className={`truncate text-xl font-bold ${isFocused ? 'text-[var(--accent-cyan)]' : 'text-[var(--text-primary)]'}`}>{client.client.name}</h3>
             <p className={`mt-1 text-[10px] font-bold uppercase tracking-[0.22em] ${getClientStatusTone(client)}`}>{getClientStatusLabel(client, isFocused)}</p>
           </div>
         </button>
 
         <div className="flex items-center gap-2">
-          {isFocused ? <Star className="h-4 w-4 text-cyan-300" /> : null}
+          {isFocused ? <Star className="h-4 w-4 text-[var(--accent-cyan)]" /> : null}
           <Link to={`/clients/${client.client.id}/report`} onClick={focusStudent} className="rounded-full border border-fuchsia-300/20 bg-fuchsia-400/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-fuchsia-200 transition hover:bg-fuchsia-400/18">
             Báo cáo
           </Link>
@@ -60,7 +60,7 @@ export const PTClientCard = memo(function PTClientCard({ client, isFocused, onFo
 
       <div className="mt-5 flex items-center justify-between gap-4">
         <div className="flex -space-x-2">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full border border-cyan-300/40 bg-cyan-300/14 text-[10px]">🔥</span>
+          <span className="flex h-6 w-6 items-center justify-center rounded-full border border-pink-200 bg-pink-100 text-[10px]">🔥</span>
           <span className="flex h-6 w-6 items-center justify-center rounded-full border border-fuchsia-300/40 bg-fuchsia-400/14 text-[10px]">💪</span>
         </div>
 
@@ -69,7 +69,7 @@ export const PTClientCard = memo(function PTClientCard({ client, isFocused, onFo
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2 border-t border-white/8 pt-4">
-        <Link to={`/clients/${client.client.id}`} onClick={focusStudent} className="rounded-xl border border-cyan-300/20 bg-cyan-300/10 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.22em] text-cyan-200 transition hover:bg-cyan-300/18">
+        <Link to={`/clients/${client.client.id}`} onClick={focusStudent} className="rounded-xl border border-pink-200 bg-pink-100 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.22em] text-pink-700 transition hover:bg-pink-200/70">
           Chi tiết
         </Link>
         <button className="rounded-xl border border-white/10 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--text-secondary)] transition hover:text-white">

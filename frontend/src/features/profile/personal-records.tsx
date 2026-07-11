@@ -1,6 +1,6 @@
-import { Dumbbell, Weight } from 'lucide-react'
+import { Weight } from 'lucide-react'
 
-type Record = {
+type PersonalRecord = {
   name: string
   maxWeight: number
   reps: number
@@ -8,10 +8,10 @@ type Record = {
 }
 
 type Props = {
-  records: Record[]
+  records: PersonalRecord[]
 }
 
-const GROUP_MAP: Record<string, string> = {
+const GROUP_MAP: { [key: string]: string } = {
   squat: 'Squat',
   bench: 'Bench',
   deadlift: 'Deadlift',
@@ -40,7 +40,7 @@ export function PersonalRecords({ records }: Props) {
     return <p className="text-xs text-[var(--text-muted)]">Chưa có thành tích nào.</p>
   }
 
-  const groups = new Map<string, { name: string; maxWeight: number; reps: number; date: string }>()
+  const groups = new Map<string, PersonalRecord>()
   for (const r of records) {
     const key = groupName(r.name)
     const existing = groups.get(key)
